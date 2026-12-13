@@ -578,6 +578,7 @@ body[data-theme="c2"] .mb-tabs button.on, body[data-theme="b"] .mb-tabs button.o
         <button class="btn" onclick="mbSaveSettings()">Kaydet</button>
         <button class="btn secondary" onclick="mbTestToken()">Bağlantıyı test et</button>
       </div>
+      <button class="btn secondary" style="margin-top:8px" onclick="mbAapsTest()">🧪 AAPS aktarım testi (8 saat önceye 1 g)</button>
       <p class="hint" id="mb-s-result"></p>
     </div>
 
@@ -1576,6 +1577,17 @@ function mbDupCheck(){
       (t.carbs?" ("+mbFmtG(t.carbs)+" g"+(t.enteredBy?", "+mbEsc(String(t.enteredBy).replace(/^M-Bot\//,"")):"")+")":"")+". Aynı şeyse tekrar girmeyin.";
     w.style.display = "block";
   }
+}
+async function mbAapsTest(){
+  if(!mbReady()) return;
+  if(!confirm("Nightscout'a 8 saat önceye tarihli 1 g test karbonhidratı yazılacak. Etkisi yok (çoktan emilmiş sayılır). Devam?")) return;
+  const t = Date.now()-8*3600000;
+  try{
+    await mbPost({created_at:new Date(t).toISOString(), date:t, utcOffset:-new Date().getTimezoneOffset(), app:"M-Bot",
+      enteredBy:"M-Bot/"+mbSettings.who, eventType:"Carb Correction", carbs:1, isValid:true,
+      notes:"[M-Bot] AAPS aktarım testi (1 g)"});
+    alert("Test kaydı gönderildi ("+mbFmtTime(t)+").\n\n2-3 dakika sonra AAPS → Tedaviler → Karbonhidrat listesinde "+mbFmtTime(t)+" saatli 1 g görünüyor mu bakın.");
+  }catch(e){ alert("Gönderilemedi: "+e.message); }
 }
 async function mbPost(tr){
   const r = await fetch(NS_URL+"/api/v1/treatments"+mbTokenQ("?"), {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify([tr])});
