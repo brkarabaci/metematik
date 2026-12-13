@@ -1303,8 +1303,18 @@ function mbRenderLast(){
       extra = tg ? "<div class='mb-tagged'>🏷 "+mbEsc(tg)+"</div>"
         : "<div class='mb-tagrow' id='tagrow"+ms+"'><button onclick=\"mbTag("+ms+","+t.carbs+",'düşük için')\">⬇️ Düşük için</button><button onclick=\"mbTag("+ms+","+t.carbs+",'atıştırma')\">🍪 Atıştırma</button><button onclick=\"mbTag("+ms+","+t.carbs+",'öğün')\">🍽 Öğün</button></div>";
     }
+    if(t.carbs>0 && mbot && t._id) extra = "<div class='mb-tagrow'><button onclick=\"mbDel('"+t._id+"')\">🗑 Sil (AAPS'e ayrıca girildiyse)</button></div>";
     return "<div class='mb-last-item'><span>"+mbEsc(txt)+(t.carbs?" ("+mbFmtG(t.carbs)+" g)":"")+extra+"</span><span>"+mbFmtTime(ms)+mbEsc(who)+"</span></div>";
   }).join("");
+}
+async function mbDel(id){
+  if(!mbReady() || !/^[a-f0-9]{24}$/.test(id)) return;
+  if(!confirm("Bu M-Bot karbonhidrat kaydı Nightscout'tan silinsin mi?")) return;
+  try{
+    const r = await fetch(NS_URL+"/api/v1/treatments/"+id+mbTokenQ("?"), {method:"DELETE"});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    mbLoad(true);
+  }catch(e){ alert("Silinemedi: "+e.message); }
 }
 let mbTagBusy = {}, mbLocalTags = {};
 async function mbTag(ms, carbs, why){
@@ -1407,8 +1417,10 @@ async function mbSaveLow(){
   const other = parseFloat(document.getElementById("mb-give-other").value)||0;
   const parts = [...mbGiveSel].map(i=>MB_GIVE[i].n); if(other>0) parts.push("başka "+other+" g");
   try{
-    await mbPost({created_at:new Date().toISOString(), enteredBy:"M-Bot/"+mbSettings.who, eventType:"Carb Correction", carbs:Math.round(tot*10)/10,
-      notes:"[M-Bot] "+parts.join(" + ")+" · düşük için"+(mbNeed?" · AAPS önerisi ~"+mbNeed+" g":"")});
+    const g = Math.round(tot*10)/10;
+    await mbPost({created_at:new Date().toISOString(), enteredBy:"M-Bot/"+mbSettings.who, eventType:"Note",
+      notes:"[M-Bot] "+parts.join(" + ")+" ("+mbFmtG(g)+" g) · düşük için"+(mbNeed?" · AAPS önerisi ~"+mbNeed+" g":"")+" · karb AAPS'e girilecek"});
+    alert("Not kaydedildi.\n\nŞimdi AAPS'e "+mbFmtG(g)+" g karbonhidrat girin — BOLUS VERMEYİN.\n(M-Bot karbonhidratı AAPS'e aktaramaz.)");
     document.getElementById("mb-exp").style.display="none"; document.getElementById("mb-tick-go").textContent="Dokun ›";
     mbLoad(true);
   }catch(e){ alert("Kaydedilemedi: "+e.message); }
@@ -1580,11 +1592,12 @@ async function mbSave(){
   if(it.kind==="carb" && !mbCur.reason){ alert("Lütfen nedeni seçin: düşük için mi, atıştırma mı?"); return; }
   const note = document.getElementById("mb-m-note").value.trim();
   const tr = {created_at: new Date(Date.now()-mbCur.minus*60000).toISOString(), enteredBy:"M-Bot/"+mbSettings.who};
-  if(it.kind==="carb"){ tr.eventType="Carb Correction"; tr.carbs=o.c; tr.notes="[M-Bot] "+it.n+" "+o.t+" · "+(mbCur.reason==="low"?"düşük için":"atıştırma")+(note?" · "+note:""); }
+  if(it.kind==="carb"){ tr.eventType="Note"; tr.notes="[M-Bot] "+it.n+" "+o.t+" ("+mbFmtG(o.c)+" g) · "+(mbCur.reason==="low"?"düşük için":"atıştırma")+(note?" · "+note:"")+" · karb AAPS'e girilecek"; }
   else if(it.kind==="act"){ tr.eventType="Exercise"; tr.duration=mbCur.dur; tr.notes="[M-Bot] "+o.t+(note?" · "+note:""); }
   else { tr.eventType="Note"; tr.notes="[M-Bot] "+o.t+(note?" · "+note:""); }
   const btn = document.getElementById("mb-m-save"); btn.disabled=true; btn.textContent="Kaydediliyor…";
-  try{ await mbPost(tr); closeModal("mbModal"); mbLoad(true); }
+  try{ await mbPost(tr); closeModal("mbModal"); mbLoad(true);
+    if(it.kind==="carb") alert("Not kaydedildi.\n\nŞimdi AAPS'e "+mbFmtG(o.c)+" g karbonhidrat girin"+(mbCur.reason==="low"?" — BOLUS VERMEYİN":"")+".\n(M-Bot karbonhidratı AAPS'e aktaramaz.)"); }
   catch(e){ alert("Kaydedilemedi: "+e.message); }
   finally{ btn.disabled=false; btn.textContent="Kaydet"; }
 }
