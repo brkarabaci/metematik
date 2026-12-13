@@ -1299,21 +1299,26 @@ function mbRenderLast(){
     const who = t.enteredBy ? " · "+String(t.enteredBy).replace(/^M-Bot\//,"") : "";
     let extra = "";
     if(t.carbs>0 && !mbot){
-      extra = tags[ms] ? "<div class='mb-tagged'>🏷 "+mbEsc(tags[ms])+"</div>"
-        : "<div class='mb-tagrow'><button onclick=\"mbTag("+ms+","+t.carbs+",'düşük için')\">⬇️ Düşük için</button><button onclick=\"mbTag("+ms+","+t.carbs+",'atıştırma')\">🍪 Atıştırma</button><button onclick=\"mbTag("+ms+","+t.carbs+",'öğün')\">🍽 Öğün</button></div>";
+      const tg = tags[ms] || mbLocalTags[ms];
+      extra = tg ? "<div class='mb-tagged'>🏷 "+mbEsc(tg)+"</div>"
+        : "<div class='mb-tagrow' id='tagrow"+ms+"'><button onclick=\"mbTag("+ms+","+t.carbs+",'düşük için')\">⬇️ Düşük için</button><button onclick=\"mbTag("+ms+","+t.carbs+",'atıştırma')\">🍪 Atıştırma</button><button onclick=\"mbTag("+ms+","+t.carbs+",'öğün')\">🍽 Öğün</button></div>";
     }
     return "<div class='mb-last-item'><span>"+mbEsc(txt)+(t.carbs?" ("+mbFmtG(t.carbs)+" g)":"")+extra+"</span><span>"+mbFmtTime(ms)+mbEsc(who)+"</span></div>";
   }).join("");
 }
-let mbTagBusy = {};
+let mbTagBusy = {}, mbLocalTags = {};
 async function mbTag(ms, carbs, why){
-  if(!mbReady() || mbTagBusy[ms]) return;
+  if(!mbReady() || mbTagBusy[ms] || mbLocalTags[ms]) return;
   mbTagBusy[ms] = true;
-  document.querySelectorAll(".mb-tagrow button").forEach(x=>{ if((x.getAttribute("onclick")||"").includes("("+ms+",")) x.disabled = true; });
+  const row = document.getElementById("tagrow"+ms);
+  if(row) row.outerHTML = "<div class='mb-tagged' id='tagrow"+ms+"'>⏳ Kaydediliyor…</div>";
   try{
     await mbPost({created_at:new Date().toISOString(), enteredBy:"M-Bot/"+mbSettings.who, eventType:"Note",
       notes:"[M-Bot] 🏷 "+mbFmtTime(ms)+" AAPS karbonhidrat girişi ("+mbFmtG(carbs)+" g) → "+why+" #tag"+ms});
-    mbLoad(true);
+    mbLocalTags[ms] = why;
+    const r2 = document.getElementById("tagrow"+ms);
+    if(r2) r2.outerHTML = "<div class='mb-tagged'>✅ Kaydedildi: "+mbEsc(why)+"</div>";
+    setTimeout(()=>mbLoad(true), 4000);
   }catch(e){ delete mbTagBusy[ms]; alert("Kaydedilemedi: "+e.message); mbLoad(true); }
 }
 
