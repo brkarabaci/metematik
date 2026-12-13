@@ -246,6 +246,10 @@ body[data-theme="c5"] .mb-finger, body[data-theme="a"] .mb-finger{background:#ff
 .mb-q .qa .send{background:var(--t-acc); color:#fff; flex:1}
 body[data-theme="c2"] .mb-q .qa .send, body[data-theme="b"] .mb-q .qa .send{color:#111}
 .mb-q .qa .later{background:rgba(127,127,127,.15); color:var(--t-ink)}
+.mb-tagrow{display:flex; flex-wrap:wrap; gap:5px; margin-top:5px}
+.mb-tagrow button{border:none; border-radius:10px; padding:5px 8px; font-size:.72rem; font-weight:800; background:var(--t-accBg); color:var(--t-acc); cursor:pointer}
+.mb-tagged{margin-top:3px; font-size:.72rem; font-weight:700; color:var(--t-acc)}
+.mb-last-item span:first-child{flex:1}
 .mb-head{background:var(--t-head); color:var(--t-headInk); border-radius:26px; padding:18px; position:relative}
 .mb-head .l{font-weight:800; opacity:.85; font-size:.85rem}
 .mb-big{font-size:4rem; font-weight:900; line-height:1; margin-top:6px; text-shadow:0 1px 3px rgba(0,0,0,.25)}
@@ -1279,16 +1283,35 @@ async function mbLoad(force){
   document.getElementById("mb-setup-warn").style.display = (mbSettings.who && mbSettings.token) ? "none" : "block";
 }
 function mbRenderLast(){
-  const tr = (mbState.treatments||[]).filter(t=>
-    (t.notes && String(t.notes).indexOf("[M-Bot]")===0) || t.eventType==="Exercise" || t.eventType==="Note" || t.eventType==="BG Check" || (t.carbs && !t.insulin)
+  const all = mbState.treatments||[];
+  const tags = {};
+  all.forEach(t=>{ const m = t.notes && String(t.notes).match(/#tag(\d+)/); if(m) tags[m[1]] = String(t.notes).replace(/^.*→\s*/,"").replace(/\s*#tag\d+.*$/,""); });
+  const tr = all.filter(t=>
+    ((t.notes && String(t.notes).indexOf("[M-Bot]")===0) && !/#tag\d+/.test(t.notes)) || t.eventType==="Exercise" || t.eventType==="BG Check" ||
+    (t.eventType==="Note" && !/#tag\d+/.test(t.notes||"")) || (t.carbs && !t.insulin)
   ).slice(0,6);
   const el = document.getElementById("mb-last");
   if(!tr.length){ el.innerHTML = "<span class='mb-date'>Son 24 saatte giriş yok.</span>"; return; }
   el.innerHTML = tr.map(t=>{
-    const txt = t.notes ? String(t.notes).replace(/^\[M-Bot\]\s*/,"") : (t.eventType+(t.carbs?" "+t.carbs+" g":""));
+    const ms = new Date(t.created_at).getTime();
+    const mbot = t.notes && String(t.notes).indexOf("[M-Bot]")===0;
+    const txt = t.notes ? String(t.notes).replace(/^\[M-Bot\]\s*/,"") : (t.carbs ? "🍽 AAPS karbonhidrat girişi" : t.eventType);
     const who = t.enteredBy ? " · "+String(t.enteredBy).replace(/^M-Bot\//,"") : "";
-    return "<div class='mb-last-item'><span>"+mbEsc(txt)+(t.carbs&&t.notes?" ("+mbFmtG(t.carbs)+" g)":"")+"</span><span>"+mbFmtTime(new Date(t.created_at).getTime())+mbEsc(who)+"</span></div>";
+    let extra = "";
+    if(t.carbs>0 && !mbot){
+      extra = tags[ms] ? "<div class='mb-tagged'>🏷 "+mbEsc(tags[ms])+"</div>"
+        : "<div class='mb-tagrow'><button onclick=\"mbTag("+ms+","+t.carbs+",'düşük için')\">⬇️ Düşük için</button><button onclick=\"mbTag("+ms+","+t.carbs+",'atıştırma')\">🍪 Atıştırma</button><button onclick=\"mbTag("+ms+","+t.carbs+",'öğün')\">🍽 Öğün</button></div>";
+    }
+    return "<div class='mb-last-item'><span>"+mbEsc(txt)+(t.carbs?" ("+mbFmtG(t.carbs)+" g)":"")+extra+"</span><span>"+mbFmtTime(ms)+mbEsc(who)+"</span></div>";
   }).join("");
+}
+async function mbTag(ms, carbs, why){
+  if(!mbReady()) return;
+  try{
+    await mbPost({created_at:new Date().toISOString(), enteredBy:"M-Bot/"+mbSettings.who, eventType:"Note",
+      notes:"[M-Bot] 🏷 "+mbFmtTime(ms)+" AAPS karbonhidrat girişi ("+mbFmtG(carbs)+" g) → "+why+" #tag"+ms});
+    mbLoad(true);
+  }catch(e){ alert("Kaydedilemedi: "+e.message); }
 }
 
 /* --- Anlık durum şeridi (AAPS'in kendi hesabı gösterilir; M-Bot doz hesaplamaz) --- */
