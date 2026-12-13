@@ -234,6 +234,18 @@ body[data-theme="c5"] .mb-finger, body[data-theme="a"] .mb-finger{background:#ff
 .mb-panel .mb-week{height:40px; margin:0 0 10px}
 .mb-panel .mb-week i{background:var(--t-acc)!important}
 .mb-panel .mb-week div{color:var(--t-muted)}
+.mb-q{background:var(--t-card); color:var(--t-ink); border-radius:20px; padding:12px 14px; margin-top:12px; box-shadow:0 4px 14px rgba(0,0,0,.06); border-left:5px solid var(--t-acc)}
+.mb-q .qh{font-size:.72rem; font-weight:800; color:var(--t-acc); text-transform:uppercase; letter-spacing:.05em}
+.mb-q .qt{font-weight:800; font-size:.92rem; margin:4px 0 2px; line-height:1.35}
+.mb-q .qd{font-size:.78rem; color:var(--t-muted); line-height:1.4}
+.mb-q .chips{margin-top:8px}
+.mb-q .chip{font-size:.8rem; padding:7px 11px}
+.mb-q input{margin-top:8px; font-size:.9rem; padding:9px}
+.mb-q .qa{display:flex; gap:8px; margin-top:8px}
+.mb-q .qa button{border:none; border-radius:12px; padding:9px 14px; font-weight:800; cursor:pointer; font-size:.85rem}
+.mb-q .qa .send{background:var(--t-acc); color:#fff; flex:1}
+body[data-theme="c2"] .mb-q .qa .send, body[data-theme="b"] .mb-q .qa .send{color:#111}
+.mb-q .qa .later{background:rgba(127,127,127,.15); color:var(--t-ink)}
 .mb-head{background:var(--t-head); color:var(--t-headInk); border-radius:26px; padding:18px; position:relative}
 .mb-head .l{font-weight:800; opacity:.85; font-size:.85rem}
 .mb-big{font-size:4rem; font-weight:900; line-height:1; margin-top:6px; text-shadow:0 1px 3px rgba(0,0,0,.25)}
@@ -334,6 +346,8 @@ body[data-theme="c2"] .mb-tabs button.on, body[data-theme="b"] .mb-tabs button.o
       <div class="cap">Seçim size kalmış; M-Bot belirli bir şey önermez. Karbonhidrat AAPS'e de geçer. 15 dk sonra şekeri tekrar kontrol edin.</div>
     </div>
   </div>
+
+  <div id="mb-ask"></div>
 
   <div class="mb-sec">Ne oldu? Dokun, kaydet 👇</div>
   <div class="tiles" id="mb-tiles"></div>
@@ -492,6 +506,7 @@ body[data-theme="c2"] .mb-tabs button.on, body[data-theme="b"] .mb-tabs button.o
       <li><b>AAPS'e girilmeyen yiyecek-içecek:</b> meyve suyu, napoliten, süt, meyve… "Düşük için" mi "Atıştırma" mı olduğunu seçin.</li>
       <li><b>Aktivite:</b> beden dersi, spor, yürüyüş (süresiyle).</li>
       <li><b>Parmak ölçümü:</b> sensöre güvenmediğinizde şeker kartındaki 🩸 butonundan girin. Kalibrasyon yapılmaz, sadece kaydedilir ve sensörle karşılaştırılır.</li>
+      <li><b>M-Bot soruyor:</b> uzun yüksek, düşük, açıklanamayan yükseliş veya sensör–parmak farkı olunca M-Bot soru sorar. Cevaplarınız not olarak kaydedilir ve raporlarda kullanılır.</li>
       <li><b>Arızalar:</b> sensör arızalı / pompa sızıyor — kötü günleri ayar sorunundan ayırmak için çok önemli.</li>
       <li><b>Not ile bağlam:</b> hasta / ateş, sınav / stres, kalemle insülin yapıldı, set yeri sorunlu, sahte insülin girildi.</li>
     </ul>
@@ -1259,6 +1274,7 @@ async function mbLoad(force){
     document.getElementById("mb-week").innerHTML = days.map(d=>
       "<div title='"+(d.tir==null?"veri yok":"%"+Math.round(d.tir))+"'><i style='height:"+(d.tir==null?2:Math.max(3,d.tir*0.3))+"px;opacity:"+(d.tir==null?.3:1)+"'></i>"+names[new Date(d.start).getDay()]+"</div>").join("");
     mbRenderLast();
+    mbRenderAsk();
   }catch(e){ meta.textContent = "Nightscout'a ulaşılamadı ("+e.message+")"; mbSetTick("st","⏸️","Nightscout'a ulaşılamadı",""); }
   document.getElementById("mb-setup-warn").style.display = (mbSettings.who && mbSettings.token) ? "none" : "block";
 }
@@ -1404,6 +1420,64 @@ async function mbSaveFinger(){
   finally{ btn.disabled = false; }
 }
 
+/* --- M-Bot soruyor: duruma göre soru sorar, cevap Nightscout'a not olarak yazılır, raporlarda kullanılır --- */
+let mbAsked = JSON.parse(localStorage.getItem("mbot_asked")||"{}");
+function mbAskSave(){ const lim=Date.now()-3*86400000; Object.keys(mbAsked).forEach(k=>{ if(mbAsked[k]<lim) delete mbAsked[k]; }); localStorage.setItem("mbot_asked", JSON.stringify(mbAsked)); }
+function mbAnsweredInNS(id){ return (mbState.treatments||[]).some(t=>t.notes && String(t.notes).includes("#"+id)); }
+function mbBuildQuestions(){
+  const now = Date.now(), ent = mbState.entries||[], tr = mbState.treatments||[], qs = [];
+  const hr = new Date().toISOString().slice(0,13).replace(/\D/g,"");
+  const recent = (min)=>ent.filter(e=>e.date>=now-min*60000);
+  const carbsSince = (min)=>tr.some(t=>t.carbs>0 && new Date(t.created_at).getTime()>=now-min*60000);
+  // 1) Uzun süren yüksek
+  const h2 = recent(120);
+  if(h2.length>=18 && h2.every(e=>e.sgv>=230)) qs.push({id:"high"+hr.slice(0,8)+Math.floor(new Date().getHours()/3), h:"Uzun süren yüksek",
+    t:"Şeker 2 saattir 230'un üstünde. Sizce nedeni ne olabilir?", d:"Cevabınız raporlarda ayar önerisi yapılırken dikkate alınır.",
+    o:["Set/kanül kontrol edildi, sorun yok","Set değişti, yeni set","Yağlı/proteinli yemek (tost, pizza…)","Karbonhidrat az sayılmış olabilir","Hasta / stres","Sensör yüksek gösteriyor (parmakla teyit)","Yürüyüş/aktivite yaptı ama düşmedi"]});
+  // 2) Son 1 saatte düşük oldu
+  const lowE = recent(60).filter(e=>e.sgv<70);
+  if(lowE.length){ const m = Math.min(...lowE.map(e=>e.sgv));
+    qs.push({id:"low"+hr, h:"Düşük oldu", t:"Son 1 saatte şeker "+m+"'e indi. Ne oldu, ne yapıldı?", d:"Düşüklerin nedenini bilmek bazal/ISF/IC önerilerini doğrudan etkiler.",
+      o:["Meyve suyu/şeker verildi","Kendiliğinden yükseldi","Spor/beden dersi sonrası","Bolus fazla gelmiş olabilir","Yemek planlanandan az yendi","Sensör hatası (parmak normaldi)"]}); }
+  // 3) Açıklanamayan hızlı yükseliş
+  const r45 = recent(45);
+  if(r45.length>=6 && r45[0].sgv - r45[r45.length-1].sgv >= 60 && !carbsSince(90))
+    qs.push({id:"rise"+hr, h:"Hızlı yükseliş", t:"Şeker son 45 dk'da "+(r45[0].sgv-r45[r45.length-1].sgv)+" mg/dl yükseldi ve kayıtlı karbonhidrat yok. Girilmemiş bir şey yendi mi?", d:"",
+      o:["Evet, girilmemiş yemek/içecek","Stres/heyecan","Yeni set / set sorunu","Sensör hatası","Bilmiyorum"]});
+  // 4) Parmak–sensör farkı
+  const bgc = tr.filter(t=>t.eventType==="BG Check" && t.glucose && new Date(t.created_at).getTime()>=now-90*60000);
+  bgc.forEach(t=>{ const ms=new Date(t.created_at).getTime(), e=mbSensorAt(ms); if(!e) return;
+    const pct = Math.round((e.sgv-t.glucose)/t.glucose*100);
+    if(Math.abs(pct)>=15) qs.push({id:"fs"+ms, h:"Sensör–parmak farkı", t:"Parmak "+t.glucose+", sensör "+e.sgv+" (%"+Math.abs(pct)+" "+(pct>0?"yüksek":"düşük")+"). Ne yaptınız?",
+      d:"Sensör "+(pct>0?"yüksek":"düşük")+" okursa AAPS "+(pct>0?"fazla":"az")+" insülin verebilir. Ok düzken iki ölçüm ortalamasıyla kalibrasyon önerilir.",
+      o:["Kalibrasyon yaptım","İkinci parmak ölçümü yapacağım","Sensör ilk günü, bekliyorum","Sensörü değiştireceğim","Bir şey yapmadım"]}); });
+  // 5) Claude'un rapordaki soruları
+  ((mbReports && mbReports.sorular)||[]).forEach(q=>qs.push({id:"r"+(q.id||q.soru.length), h:"M-Bot raporundan", t:q.soru, d:q.aciklama||"", o:q.secenekler||[]}));
+  return qs.filter(q=>!mbAsked[q.id] && !mbAnsweredInNS(q.id)).slice(0,2);
+}
+function mbRenderAsk(){
+  const box = document.getElementById("mb-ask"); if(!box) return;
+  const qs = mbBuildQuestions();
+  box.innerHTML = qs.map((q,qi)=>"<div class='mb-q' data-id='"+mbEsc(q.id)+"'><div class='qh'>💬 M-Bot soruyor · "+mbEsc(q.h)+"</div><div class='qt'>"+mbEsc(q.t)+"</div>"+
+    (q.d?"<div class='qd'>"+mbEsc(q.d)+"</div>":"")+
+    "<div class='chips'>"+q.o.map(o=>"<button type='button' class='chip' onclick='this.classList.toggle(\"on\")'>"+mbEsc(o)+"</button>").join("")+"</div>"+
+    "<input type='text' maxlength='160' placeholder='Kendi cevabınız (isteğe bağlı)'>"+
+    "<div class='qa'><button class='send' onclick='mbAnswer("+qi+")'>Cevabı kaydet</button><button class='later' onclick='mbLater("+qi+")'>Şimdi değil</button></div></div>").join("");
+  mbState.qs = qs;
+}
+async function mbAnswer(qi){
+  const q = mbState.qs[qi], el = document.querySelector(".mb-q[data-id='"+q.id+"']");
+  const picks = [...el.querySelectorAll(".chip.on")].map(b=>b.textContent), txt = el.querySelector("input").value.trim();
+  if(!picks.length && !txt){ alert("Bir seçenek seçin ya da cevap yazın."); return; }
+  if(!mbReady()) return;
+  try{
+    await mbPost({created_at:new Date().toISOString(), enteredBy:"M-Bot/"+mbSettings.who, eventType:"Note",
+      notes:"[M-Bot] ❓ "+q.t+" → "+[...picks, txt].filter(Boolean).join(" · ")+" #"+q.id});
+    mbAsked[q.id]=Date.now(); mbAskSave(); mbLoad(true);
+  }catch(e){ alert("Kaydedilemedi: "+e.message); }
+}
+function mbLater(qi){ const q = mbState.qs[qi]; mbAsked[q.id]=Date.now(); mbAskSave(); mbRenderAsk(); }
+
 /* --- Giriş penceresi --- */
 let mbCur = null;
 function mbChips(id, opts, selected, onPick){
@@ -1497,6 +1571,7 @@ async function mbLoadReports(){
   try{ const r = await fetch("mbot-rapor.json?v="+Date.now(), {cache:"no-store"}); mbReports = r.ok ? await r.json() : {}; }
   catch(e){ mbReports = {}; }
   mbShowRep(mbRepTab);
+  mbRenderAsk();
 }
 function mbShowRep(tab){
   mbRepTab = tab;
