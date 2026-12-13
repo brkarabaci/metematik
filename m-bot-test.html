@@ -1303,7 +1303,6 @@ function mbRenderLast(){
       extra = tg ? "<div class='mb-tagged'>🏷 "+mbEsc(tg)+"</div>"
         : "<div class='mb-tagrow' id='tagrow"+ms+"'><button onclick=\"mbTag("+ms+","+t.carbs+",'düşük için')\">⬇️ Düşük için</button><button onclick=\"mbTag("+ms+","+t.carbs+",'atıştırma')\">🍪 Atıştırma</button><button onclick=\"mbTag("+ms+","+t.carbs+",'öğün')\">🍽 Öğün</button></div>";
     }
-    if(t.carbs>0 && mbot && t._id) extra = "<div class='mb-tagrow'><button onclick=\"mbDel('"+t._id+"')\">🗑 Sil (AAPS'e ayrıca girildiyse)</button></div>";
     return "<div class='mb-last-item'><span>"+mbEsc(txt)+(t.carbs?" ("+mbFmtG(t.carbs)+" g)":"")+extra+"</span><span>"+mbFmtTime(ms)+mbEsc(who)+"</span></div>";
   }).join("");
 }
