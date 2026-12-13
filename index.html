@@ -505,7 +505,7 @@ body[data-theme="c2"] .mb-tabs button.on, body[data-theme="b"] .mb-tabs button.o
     <ul>
       <li><b>AAPS'e girilmeyen yiyecek-içecek:</b> meyve suyu, napoliten, süt, meyve… "Düşük için" mi "Atıştırma" mı olduğunu seçin.</li>
       <li><b>Aktivite:</b> beden dersi, spor, yürüyüş (süresiyle).</li>
-      <li><b>Parmak ölçümü:</b> sensöre güvenmediğinizde şeker kartındaki 🩸 butonundan girin. Kalibrasyon yapılmaz, sadece kaydedilir ve sensörle karşılaştırılır.</li>
+      <li><b>Parmak ölçümü:</b> trendi teyit etmek için yaptığınız ölçümleri şeker kartındaki 🩸 butonundan girin. Kalibrasyon yapılmaz; sensörle karşılaştırılır ve raporlarda sensör gecikmesi/sapması ayrımı için kullanılır.</li>
       <li><b>M-Bot soruyor:</b> uzun yüksek, düşük, açıklanamayan yükseliş veya sensör–parmak farkı olunca M-Bot soru sorar. Cevaplarınız not olarak kaydedilir ve raporlarda kullanılır.</li>
       <li><b>Arızalar:</b> sensör arızalı / pompa sızıyor — kötü günleri ayar sorunundan ayırmak için çok önemli.</li>
       <li><b>Not ile bağlam:</b> hasta / ateş, sınav / stres, kalemle insülin yapıldı, set yeri sorunlu, sahte insülin girildi.</li>
@@ -1403,7 +1403,7 @@ function mbFingerCmp(){
   if(!(v>0)){ el.textContent = "Sensör o an: "+e.sgv+" mg/dl"; return; }
   const d = v - e.sgv, pct = Math.round(d/v*100);
   el.innerHTML = "Sensör o an: <b>"+e.sgv+"</b> · fark: <b>"+(d>0?"+":"")+d+"</b> (%"+Math.abs(pct)+") — "+
-    (Math.abs(pct)<=15 ? "sensör tutarlı görünüyor ✅" : (d>0?"sensör düşük gösteriyor ⚠️":"sensör yüksek gösteriyor ⚠️"));
+    (Math.abs(pct)<=15 ? "sensörle uyumlu ✅" : (d<0?"parmak daha düşük → şeker sensörden önce düşüyor olabilir ⬇️":"parmak daha yüksek → şeker sensörden önce yükseliyor olabilir ⬆️"));
 }
 async function mbSaveFinger(){
   if(!mbReady()) return;
@@ -1448,9 +1448,9 @@ function mbBuildQuestions(){
   const bgc = tr.filter(t=>t.eventType==="BG Check" && t.glucose && new Date(t.created_at).getTime()>=now-90*60000);
   bgc.forEach(t=>{ const ms=new Date(t.created_at).getTime(), e=mbSensorAt(ms); if(!e) return;
     const pct = Math.round((e.sgv-t.glucose)/t.glucose*100);
-    if(Math.abs(pct)>=15) qs.push({id:"fs"+ms, h:"Sensör–parmak farkı", t:"Parmak "+t.glucose+", sensör "+e.sgv+" (%"+Math.abs(pct)+" "+(pct>0?"yüksek":"düşük")+"). Ne yaptınız?",
-      d:"Sensör "+(pct>0?"yüksek":"düşük")+" okursa AAPS "+(pct>0?"fazla":"az")+" insülin verebilir. Ok düzken iki ölçüm ortalamasıyla kalibrasyon önerilir.",
-      o:["Kalibrasyon yaptım","İkinci parmak ölçümü yapacağım","Sensör ilk günü, bekliyorum","Sensörü değiştireceğim","Bir şey yapmadım"]}); });
+    if(Math.abs(pct)>=15) qs.push({id:"fs"+ms, h:"Sensör–parmak farkı", t:"Parmak "+t.glucose+", sensör "+e.sgv+" (fark "+(t.glucose-e.sgv)+"). Bu farkı nasıl yorumladınız?",
+      d:"Raporlarda bu farkın sensör gecikmesi mi yoksa sensör sapması mı olduğunu ayırmak için kullanılır.",
+      o:["Trend teyidi: "+(pct>0?"düşüş":"yükseliş")+" bekliyorum","Sensör gecikmesi","Sensör sapıyor olabilir","Kalibrasyon yaptım","Sensör ilk günü"]}); });
   // 5) Claude'un rapordaki soruları
   ((mbReports && mbReports.sorular)||[]).forEach(q=>qs.push({id:"r"+(q.id||q.soru.length), h:"M-Bot raporundan", t:q.soru, d:q.aciklama||"", o:q.secenekler||[]}));
   return qs.filter(q=>!mbAsked[q.id] && !mbAnsweredInNS(q.id)).slice(0,2);
