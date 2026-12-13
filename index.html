@@ -1305,13 +1305,16 @@ function mbRenderLast(){
     return "<div class='mb-last-item'><span>"+mbEsc(txt)+(t.carbs?" ("+mbFmtG(t.carbs)+" g)":"")+extra+"</span><span>"+mbFmtTime(ms)+mbEsc(who)+"</span></div>";
   }).join("");
 }
+let mbTagBusy = {};
 async function mbTag(ms, carbs, why){
-  if(!mbReady()) return;
+  if(!mbReady() || mbTagBusy[ms]) return;
+  mbTagBusy[ms] = true;
+  document.querySelectorAll(".mb-tagrow button").forEach(x=>{ if((x.getAttribute("onclick")||"").includes("("+ms+",")) x.disabled = true; });
   try{
     await mbPost({created_at:new Date().toISOString(), enteredBy:"M-Bot/"+mbSettings.who, eventType:"Note",
       notes:"[M-Bot] 🏷 "+mbFmtTime(ms)+" AAPS karbonhidrat girişi ("+mbFmtG(carbs)+" g) → "+why+" #tag"+ms});
     mbLoad(true);
-  }catch(e){ alert("Kaydedilemedi: "+e.message); }
+  }catch(e){ delete mbTagBusy[ms]; alert("Kaydedilemedi: "+e.message); mbLoad(true); }
 }
 
 /* --- Anlık durum şeridi (AAPS'in kendi hesabı gösterilir; M-Bot doz hesaplamaz) --- */
