@@ -1309,6 +1309,11 @@ function mbStrip(last, delta, d, tr, iob){
     return;
   }
   if(bg > 180){
+    const ent = mbState.entries||[], h2 = ent.filter(e=>e.date >= now-120*60000);
+    if(bg >= 250 && h2.length >= 18 && h2.every(e=>e.sgv >= 230)){
+      mbSetTick("low","⚠️","2 saattir 250 civarı/üstü: set/kanülü kontrol edin (sızıntı, tıkanma), keton ölçün, diyabet ekibinizin yüksek şeker talimatını uygulayın · aktif insülin "+(iob!=null?Number(iob).toFixed(2):"—")+" Ü", "");
+      return;
+    }
     const since = now - 30*60000;
     const smb = (tr||[]).filter(x=>x.insulin && new Date(x.created_at).getTime()>=since).reduce((a,x)=>a+x.insulin,0);
     const rate = sg.rate!=null ? " · geçici bazal "+Number(sg.rate).toFixed(2)+" Ü/sa" : "";
@@ -1326,7 +1331,7 @@ const MB_GIVE = [
 ];
 let mbGiveSel = new Set();
 function mbToggleTick(){
-  if(mbTickMode!=="low") return;
+  if(mbTickMode!=="low" || document.getElementById("mb-tick-go").textContent==="") return;
   const ex = document.getElementById("mb-exp"), open = ex.style.display==="none";
   ex.style.display = open ? "block" : "none";
   document.getElementById("mb-tick-go").textContent = open ? "Kapat ˄" : "Dokun ›";
