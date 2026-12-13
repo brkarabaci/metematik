@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<title>MeteMatik</title>
+<style>
+:root{
+  --bg1:#eef2f6; --bg2:#e7f3f1;
+  --ink:#152A2A; --accent:#0f7a6b; --accent-dark:#0b5c51;
+  --card:#ffffff; --line:#e7ebee; --muted:#6b7a79;
+  --green:#1e8e5a; --orange:#c9740b; --red:#c1352b;
+  --ai:#b5680a; --ai-dark:#8f5106;
+  --menu:#3b6fd6; --menu-dark:#2c56ab;
+  --radius:13px;
+}
+*{box-sizing:border-box}
+html,body{width:100%; max-width:100%; overflow-x:hidden}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  margin:0; padding:12px 12px 8px;
+  background:linear-gradient(160deg,var(--bg1),var(--bg2));
+  color:var(--ink);
+  display:flex; flex-direction:column; align-items:center;
+  padding-top:env(safe-area-inset-top,12px);
+  padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));
+  min-height:100dvh;
+  letter-spacing:-0.01em;
+  text-align:center;
+}
+h1{font-size:1.5rem;margin:4px 0 10px;color:var(--accent-dark);text-align:center;font-weight:800;letter-spacing:-0.02em}
+.card{
+  background:var(--card); border-radius:var(--radius); padding:15px;
+  box-shadow:0 4px 14px rgba(15,60,55,0.07);
+  border:1px solid var(--line);
+  width:100%; max-width:640px; margin-bottom:8px;
+  text-align:left;
+}
+.card h2{margin:0 0 8px;font-size:0.9rem;color:var(--accent-dark);font-weight:700;text-align:center}
+#carb-result{font-size:1.6rem;font-weight:800;text-align:center;padding:0}
+#carb-sub{text-align:center;color:var(--muted);font-size:0.8rem;margin-top:-2px}
+
+/* --- Arama + hesaplayıcı --- */
+.calc-row{display:flex; gap:6px; align-items:flex-start; margin-top:8px}
+.search-wrap{position:relative; flex:1.6; min-width:0}
+#food-search{
+  width:100%; padding:9px 10px; font-size:0.9rem;
+  border:1.5px solid var(--line); border-radius:9px; outline:none; background:#fafcfc;
+}
+#food-search:focus{border-color:var(--accent); background:#fff}
+#food-suggestions{
+  position:absolute; left:0; right:0; top:100%;
+  background:#fff; border:1px solid var(--line); border-top:none;
+  border-radius:0 0 9px 9px; max-height:180px; overflow-y:auto;
+  box-shadow:0 8px 16px rgba(0,0,0,0.08); z-index:20; display:none; text-align:left;
+}
+#food-suggestions div{padding:8px 12px; cursor:pointer; font-size:0.88rem}
+#food-suggestions div:hover, #food-suggestions div.active{background:#eaf4f2}
+#amount-input{
+  flex:1; min-width:0; padding:9px; font-size:0.9rem;
+  border:1.5px solid var(--line); border-radius:9px; background:#fafcfc;
+}
+#amount-input:focus{border-color:var(--accent); background:#fff}
+.selected-food{
+  margin-top:8px; padding:8px 10px; border-radius:9px;
+  background:#eef7f5; display:none; align-items:center; justify-content:space-between; gap:8px;
+}
+.selected-food.show{display:flex}
+.selected-food b{font-size:0.92rem}
+.selected-food small{color:var(--muted)}
+
+.btn{
+  padding:9px 14px; border:none; border-radius:9px; cursor:pointer;
+  background:var(--accent); color:#fff; font-size:0.88rem; font-weight:600; margin-top:8px;
+}
+.btn:active{background:var(--accent-dark)}
+.btn.secondary{background:#eef1f2; color:var(--ink)}
+.btn.danger{background:var(--red)}
+.btn.menu-btn{background:var(--menu); width:100%}
+.btn.menu-btn:active{background:var(--menu-dark)}
+.btn.ai-btn{background:var(--ai); color:#fff}
+.btn.ai-btn:active{background:var(--ai-dark)}
+.btn-row{display:flex; gap:8px; flex-wrap:wrap}
+
+/* --- Menü listesi --- */
+#menu-list{margin-top:8px; max-height:110px; overflow-y:auto}
+.menu-item{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:6px 9px; border-radius:8px; background:#f6f8f9; margin-top:5px; font-size:0.84rem;
+}
+.menu-item .mi-name{font-weight:600}
+.menu-item .mi-detail{color:var(--muted); font-size:0.74rem}
+.menu-item .mi-remove{background:none;border:none;color:var(--red);font-size:1.05rem;cursor:pointer;padding:0 4px}
+#menu-total{
+  display:flex; justify-content:space-between; align-items:center;
+  margin-top:8px; padding:8px 10px; border-radius:9px; background:#eaf0fb; font-weight:800; color:var(--menu-dark);
+  font-size:0.9rem;
+}
+#menu-total span:last-child{font-size:1.05rem}
+
+/* --- Favoriler --- */
+.fav-grid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px; margin-top:8px}
+.fav-btn{
+  background:#f6f8f9; border:1px solid var(--line); border-radius:10px;
+  padding:6px 2px; text-align:center; cursor:pointer; font-size:0.66rem; color:var(--accent-dark); font-weight:600;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.fav-btn:active{background:#e2ece9}
+.fav-emoji{font-size:1.05rem; display:block; margin-bottom:1px}
+
+/* --- Yemek Ara kartı --- */
+.search-row{display:flex; gap:6px; margin-top:6px}
+.search-row input, .search-row select{margin-top:0}
+.search-row .qflex2{flex:1.5; min-width:0}
+.search-row .qflex1{flex:1; min-width:0}
+.mini-divider{border-top:1px dashed var(--line); margin:10px 0 8px}
+.mini-label{font-size:0.72rem; color:var(--muted); margin-bottom:2px}
+
+/* --- Alt buton çubuğu --- */
+.nav-bar{
+  position:fixed; left:0; right:0; bottom:0;
+  padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px));
+  background:#ffffffee; backdrop-filter:blur(6px);
+  display:flex; justify-content:center; gap:6px; box-shadow:0 -4px 16px rgba(0,0,0,0.08);
+  z-index:50;
+}
+.nav-bar button{
+  flex:1; max-width:150px; background:none; border:none; color:var(--accent-dark);
+  display:flex; flex-direction:column; align-items:center; gap:3px; font-size:0.78rem; font-weight:600;
+  padding:7px 2px; border-radius:10px; cursor:pointer;
+}
+.nav-bar button:active{background:#eaf4f2}
+.nav-bar .icon{font-size:1.55rem}
+
+/* --- Modal --- */
+.modal{
+  position:fixed; inset:0; background:rgba(10,30,28,0.55);
+  display:none; justify-content:center; align-items:flex-end;
+  z-index:999;
+}
+.modal.open{display:flex}
+.modal-content{
+  background:#fff; padding:20px; border-radius:18px 18px 0 0;
+  width:100%; max-width:640px; max-height:88vh; overflow-y:auto;
+  text-align:left;
+}
+@media(min-width:700px){
+  .modal{align-items:center}
+  .modal-content{border-radius:16px}
+}
+.modal-content h3{margin-top:0; color:var(--accent-dark); text-align:left}
+.close-x{float:right; background:none; border:none; font-size:1.3rem; color:var(--muted); cursor:pointer}
+label{font-size:0.83rem; margin-top:10px; display:block; color:var(--muted); text-align:left}
+select,input{
+  padding:10px; border-radius:9px; border:1.5px solid var(--line);
+  width:100%; margin-top:4px; font-size:1rem; font-family:inherit; background:#fafcfc;
+}
+select:focus,input:focus{border-color:var(--accent); background:#fff; outline:none}
+.section{margin-bottom:20px; padding-bottom:16px; border-bottom:1px solid #eee}
+.section:last-child{border-bottom:none}
+.fav-input-wrap{position:relative; margin-top:6px}
+.fav-suggestions{
+  position:absolute; left:0; right:0; top:100%;
+  background:#fff; border:1px solid var(--line); border-top:none;
+  border-radius:0 0 9px 9px; max-height:160px; overflow-y:auto;
+  box-shadow:0 8px 16px rgba(0,0,0,0.08); z-index:20; display:none;
+}
+.fav-suggestions div{padding:8px 12px; cursor:pointer; font-size:0.9rem}
+.fav-suggestions div:hover{background:#eaf4f2}
+.tag{display:inline-block; padding:2px 9px; border-radius:20px; font-size:0.7rem; font-weight:700; color:#fff}
+.tag.auth{background:var(--red)}
+.tag.noauth{background:var(--green)}
+.duo{display:flex; gap:8px}
+.duo>div{flex:1}
+
+/* SMS tablosu */
+.sms-group{margin-bottom:14px; border-radius:10px; overflow:hidden; border:1px solid var(--line)}
+.sms-group-h{padding:8px 12px; font-weight:700; color:#fff; font-size:0.88rem}
+.sms-row{padding:9px 12px; border-top:1px solid #f0f0f0; font-size:0.85rem}
+.sms-row code{background:#f1f1f1; padding:2px 6px; border-radius:5px; font-weight:700}
+.sms-row p{margin:4px 0 0; color:var(--muted)}
+
+/* Ders programı */
+#schedule-img{width:100%; border-radius:10px; margin-top:10px; display:none; cursor:zoom-in}
+#schedule-empty{color:var(--muted); text-align:center; padding:30px 0}
+#schedule-hint{display:none; text-align:center}
+
+/* --- M-Bot --- */
+.mb-card{border:1.5px solid #cfe5e0}
+.mb-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.mb-title{font-size:0.9rem; font-weight:800; color:var(--accent-dark)}
+.mb-refresh{background:none; border:none; font-size:1rem; cursor:pointer; color:var(--muted); padding:2px 6px}
+.mb-status{display:flex; align-items:center; gap:12px; margin-top:6px}
+.mb-bg{font-size:2.3rem; font-weight:800; line-height:1; min-width:96px; text-align:center}
+.mb-bg small{font-size:1.2rem; margin-left:2px}
+.mb-bg.low{color:var(--red)} .mb-bg.ok{color:var(--green)} .mb-bg.high{color:var(--orange)}
+.mb-meta{font-size:0.78rem; color:var(--muted); line-height:1.5; flex:1}
+.mb-meta b{color:var(--ink)}
+.mb-tir{margin-top:10px}
+.mb-tir-row{display:flex; justify-content:space-between; font-size:0.78rem; color:var(--muted)}
+.mb-tir-row b{color:var(--ink); font-size:0.9rem}
+.mb-bar{position:relative; height:10px; border-radius:6px; background:#eef1f2; overflow:hidden; margin-top:4px}
+.mb-bar span{position:absolute; left:0; top:0; bottom:0; border-radius:6px}
+.mb-goal{position:absolute; top:-2px; bottom:-2px; width:2px; background:var(--ink); opacity:.55}
+.mb-week{display:flex; gap:4px; margin-top:8px; align-items:flex-end; height:44px}
+.mb-week div{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; font-size:0.6rem; color:var(--muted)}
+.mb-week i{display:block; width:100%; border-radius:4px 4px 2px 2px; margin-bottom:2px}
+.mb-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-top:12px}
+.mb-btn{background:#f6f8f9; border:1px solid var(--line); border-radius:11px; padding:8px 2px 6px; cursor:pointer;
+  font-size:0.66rem; font-weight:700; color:var(--accent-dark); text-align:center; line-height:1.15}
+.mb-btn:active{background:#e2ece9}
+.mb-btn .e{font-size:1.25rem; display:block; margin-bottom:2px}
+.mb-btn .g{display:block; color:var(--muted); font-weight:600; font-size:0.62rem}
+.mb-btn.carb{background:#fff7ec; border-color:#f3dfc2}
+.mb-btn.act{background:#eef5ff; border-color:#d3e2f8}
+.mb-last{margin-top:10px; font-size:0.76rem}
+.mb-last-item{display:flex; justify-content:space-between; gap:6px; padding:5px 8px; border-radius:8px; background:#f6f8f9; margin-top:4px}
+.mb-last-item span:last-child{color:var(--muted); white-space:nowrap}
+.mb-warn{margin-top:8px; padding:8px 10px; border-radius:9px; background:#fff4e5; color:#8a4b00; font-size:0.78rem}
+.mb-rep{margin-top:12px; border-top:1px dashed var(--line); padding-top:10px}
+.mb-tabs{display:flex; gap:6px}
+.mb-tabs .chip{padding:6px 12px; font-size:0.8rem}
+.mb-rep-body{margin-top:8px; font-size:0.84rem; line-height:1.45}
+.mb-rep-body h5{margin:8px 0 4px; font-size:0.82rem; color:var(--accent-dark)}
+.mb-rep-body ul{margin:0; padding-left:18px}
+.mb-rep-body .oneri{background:#eef7f5; border-radius:9px; padding:8px 10px; margin-top:6px}
+.mb-rep-date{font-size:0.72rem; color:var(--muted)}
+
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
+.chip{padding:8px 12px; border-radius:20px; border:1.5px solid var(--line); background:#fafcfc; font-size:0.85rem; cursor:pointer; font-weight:600; color:var(--ink)}
+.chip.on{background:var(--accent); border-color:var(--accent); color:#fff}
+.mb-sum{font-size:1.05rem; font-weight:800; margin:4px 0 2px}
+.mb-sub{font-size:0.8rem; color:var(--muted)}
+
+.hint{font-size:0.76rem; color:var(--muted); margin-top:8px; text-align:left}
+</style>
+</head>
+<body>
+
+<h1>MeteMatik</h1>
+
+<!-- Karbonhidrat hesaplayıcı -->
+<div class="card">
+  <div id="carb-result">Karbonhidrat: 0 g</div>
+  <div id="carb-sub"></div>
+
+  <div class="calc-row">
+    <div class="search-wrap">
+      <input id="food-search" type="text" placeholder="🔍 Yiyecek ara" autocomplete="off">
+      <div id="food-suggestions"></div>
+    </div>
+    <input id="amount-input" type="number" min="0" placeholder="Miktar">
+  </div>
+
+  <div class="selected-food" id="selected-food-box">
+    <div><b id="selected-food-name"></b><br><small id="selected-food-info"></small></div>
+    <button class="btn secondary" style="margin:0" onclick="clearSelection()">✕</button>
+  </div>
+
+  <button class="btn menu-btn" onclick="addToMenu()">➕ Menüye Ekle</button>
+
+  <div id="menu-list"></div>
+  <div id="menu-total" style="display:none">
+    <span>Menü Toplamı</span><span id="menu-total-val">0 g</span>
+  </div>
+  <button class="btn secondary" id="menu-clear-btn" style="display:none;width:100%" onclick="clearMenu()">🗑 Menüyü Temizle</button>
+
+  <div class="fav-grid" id="fav-grid"></div>
+</div>
+
+<!-- M-Bot -->
+<div class="card mb-card" id="mbot">
+  <div class="mb-head">
+    <span class="mb-title">🤖 M-Bot</span>
+    <button class="mb-refresh" onclick="mbLoad(true)" title="Yenile">↻</button>
+  </div>
+  <div class="mb-status">
+    <div class="mb-bg" id="mb-bg">—</div>
+    <div class="mb-meta" id="mb-meta">Yükleniyor…</div>
+  </div>
+  <div class="mb-tir">
+    <div class="mb-tir-row"><span>Bugün hedefte (70–180)</span><b id="mb-tir-val">—</b></div>
+    <div class="mb-bar"><span id="mb-tir-bar" style="width:0"></span><i class="mb-goal" style="left:90%"></i></div>
+    <div class="mb-tir-row" style="margin-top:3px"><span id="mb-tir-sub"></span><span>hedef %90</span></div>
+    <div class="mb-week" id="mb-week"></div>
+  </div>
+
+  <div class="mb-grid">
+    <button class="mb-btn carb" onclick="mbOpen('js_sip')"><span class="e">🧃</span>2-3 yudum<span class="g">5 g</span></button>
+    <button class="mb-btn carb" onclick="mbOpen('js_half')"><span class="e">🧃</span>Yarım kutu<span class="g">9 g</span></button>
+    <button class="mb-btn carb" onclick="mbOpen('js_full')"><span class="e">🧃</span>1 kutu<span class="g">18 g</span></button>
+    <button class="mb-btn carb" onclick="mbOpen('napo')"><span class="e">🍫</span>Napoliten<span class="g">4 g/adet</span></button>
+    <button class="mb-btn carb" onclick="mbOpen('milk_s')"><span class="e">🥛</span>Süt çay b.<span class="g">5 g</span></button>
+    <button class="mb-btn carb" onclick="mbOpen('milk_l')"><span class="e">🥛</span>Süt su b.<span class="g">10 g</span></button>
+    <button class="mb-btn carb" onclick="mbOpen('banana')"><span class="e">🍌</span>Muz<span class="g">15 g/adet</span></button>
+    <button class="mb-btn carb" onclick="mbOpen('apple')"><span class="e">🍎</span>Elma<span class="g">20 g/adet</span></button>
+    <button class="mb-btn act" onclick="mbOpen('pe')"><span class="e">🏃</span>Beden dersi<span class="g">not</span></button>
+    <button class="mb-btn act" onclick="mbOpen('sport')"><span class="e">⚽</span>Spor<span class="g">not</span></button>
+    <button class="mb-btn act" onclick="mbOpen('walk')"><span class="e">🚶</span>Yürüyüş<span class="g">not</span></button>
+    <button class="mb-btn" onclick="mbOpen('note')"><span class="e">📝</span>Not<span class="g">serbest</span></button>
+  </div>
+  <div id="mb-setup-warn" class="mb-warn" style="display:none">Kayıt yapabilmek için Ayarlar → 🤖 M-Bot bölümünden adınızı ve Nightscout anahtarını girin.</div>
+  <div class="mb-last" id="mb-last"></div>
+
+  <div class="mb-rep">
+    <div class="mb-tabs">
+      <button class="chip on" id="mb-tab-g" onclick="mbShowRep('gunluk')">📋 Günlük rapor</button>
+      <button class="chip" id="mb-tab-h" onclick="mbShowRep('haftalik')">📊 Haftalık rapor</button>
+    </div>
+    <div class="mb-rep-body" id="mb-rep-body">Yükleniyor…</div>
+  </div>
+</div>
+
+<!-- Yemek Ara (İnternet) -->
+<div class="card">
+  <h2>🔍 Yemek Ara (İnternet)</h2>
+
+  <div class="search-row">
+    <input id="search-query" class="qflex2" type="text" placeholder="örn. 165 gr türlü">
+    <select id="search-engine" class="qflex1">
+      <option value="google">Google</option>
+      <option value="yandex">Yandex</option>
+    </select>
+  </div>
+  <button class="btn ai-btn" style="width:100%" onclick="openWebSearch()">🔍 Aramayı Aç</button>
+
+  <div class="mini-divider"></div>
+  <div class="mini-label">Bulduğunuz sonucu girip listeye ekleyin</div>
+  <div class="search-row">
+    <input id="found-name" class="qflex2" type="text" placeholder="Yemek adı">
+    <select id="found-type" class="qflex1">
+      <option value="gram">100 gr</option>
+      <option value="adet">Adet</option>
+    </select>
+  </div>
+  <div class="search-row">
+    <input id="found-carb" class="qflex1" type="number" min="0" placeholder="Karbonhidrat (g)">
+    <button class="btn menu-btn" style="flex:1; margin-top:0" onclick="addFoundFoodToList()">➕ Ekle ve Seç</button>
+  </div>
+</div>
+
+<!-- Alt navigasyon -->
+<div class="nav-bar">
+  <button onclick="openModal('scheduleModal')"><span class="icon">📅</span>Ders</button>
+  <button onclick="openModal('smsModal')"><span class="icon">💬</span>SMS</button>
+  <button onclick="openNePisirsem()"><span class="icon">🍳</span>Ne Pişirsem?</button>
+  <button onclick="openModal('settingsModal')"><span class="icon">⚙️</span>Ayarlar</button>
+</div>
+
+<!-- === M-Bot Giriş Modal === -->
+<div class="modal" id="mbModal">
+  <div class="modal-content">
+    <button class="close-x" onclick="closeModal('mbModal')">✕</button>
+    <h3 id="mb-m-title">M-Bot</h3>
+    <div class="mb-sum" id="mb-m-sum"></div>
+    <div class="mb-sub" id="mb-m-who"></div>
+
+    <div id="mb-m-count-wrap">
+      <label>Kaç adet?</label>
+      <div class="chips" id="mb-m-count"></div>
+    </div>
+    <div id="mb-m-reason-wrap">
+      <label>Neden?</label>
+      <div class="chips" id="mb-m-reason"></div>
+    </div>
+    <div id="mb-m-dur-wrap">
+      <label>Süre</label>
+      <div class="chips" id="mb-m-dur"></div>
+    </div>
+    <label>Ne zaman?</label>
+    <div class="chips" id="mb-m-when"></div>
+    <label>Not (isteğe bağlı)</label>
+    <input id="mb-m-note" type="text" maxlength="140" placeholder="örn. şeker 68'di, okulda">
+    <div id="mb-m-warn" class="mb-warn" style="display:none"></div>
+    <div class="btn-row">
+      <button class="btn" style="flex:1" id="mb-m-save" onclick="mbSave()">Kaydet</button>
+      <button class="btn secondary" onclick="closeModal('mbModal')">Vazgeç</button>
+    </div>
+    <p class="hint" id="mb-m-hint"></p>
+  </div>
+</div>
+
+<!-- === SMS Komutları Modal === -->
+<div class="modal" id="smsModal">
+  <div class="modal-content">
+    <button class="close-x" onclick="closeModal('smsModal')">✕</button>
+    <h3>💬 AAPS SMS Komutları</h3>
+    <p class="hint">Kod onayı gerektiren komutlarda: authenticator uygulamasındaki 6 haneli kod + PIN, boşluksuz birleştirilip gönderilir.</p>
+    <div id="sms-list"></div>
+  </div>
+</div>
+
+<!-- === Ders Programı Modal === -->
+<div class="modal" id="scheduleModal">
+  <div class="modal-content">
+    <button class="close-x" onclick="closeModal('scheduleModal')">✕</button>
+    <h3>📅 Mete'nin Ders Programı</h3>
+    <div id="schedule-empty">Henüz bir ders programı resmi yüklenmedi.</div>
+    <img id="schedule-img">
+    <div class="hint" id="schedule-hint">Büyütmek için resme dokunun</div>
+    <label>Yeni resim yükle / değiştir</label>
+    <input id="schedule-file" type="file" accept="image/*">
+    <div class="btn-row">
+      <button class="btn" onclick="saveScheduleImage()">Kaydet</button>
+      <button class="btn danger" onclick="removeScheduleImage()">Kaldır</button>
+    </div>
+  </div>
+</div>
+
+<!-- === Ayarlar Modal === -->
+<div class="modal" id="settingsModal">
+  <div class="modal-content">
+    <button class="close-x" onclick="closeModal('settingsModal')">✕</button>
+    <h3>⚙️ Ayarlar</h3>
+
+    <div class="section">
+      <h4>🤖 M-Bot</h4>
+      <p class="hint">Bu bilgiler sadece bu telefonda saklanır, siteye yüklenmez.</p>
+      <label>Bu telefonu kim kullanıyor?</label>
+      <select id="mb-s-who">
+        <option value="">Seçin…</option>
+        <option>Burak</option><option>Selma</option><option>Mete</option><option>Ömür Ali</option><option>Diğer</option>
+      </select>
+      <label>Nightscout anahtarı (token)</label>
+      <input id="mb-s-token" type="password" autocomplete="off" placeholder="mbot-xxxxxxxxxxxx">
+      <div class="btn-row">
+        <button class="btn" onclick="mbSaveSettings()">Kaydet</button>
+        <button class="btn secondary" onclick="mbTestToken()">Bağlantıyı test et</button>
+      </div>
+      <p class="hint" id="mb-s-result"></p>
+    </div>
+
+    <div class="section">
+      <h4>➕ Yiyecek Ekle</h4>
+      <label>Yiyecek adı</label>
+      <input id="newName">
+      <label>Hesaplama türü</label>
+      <select id="newType">
+        <option value="gram">100 gr üzerinden</option>
+        <option value="adet">Adet üzerinden</option>
+      </select>
+      <label id="valueLabel">Karbonhidrat (100gr için)</label>
+      <input id="newCarb" type="number" min="0">
+      <button class="btn" onclick="confirmAddFood()">Yiyeceği Ekle</button>
+    </div>
+
+    <div class="section">
+      <h4>🗑 Yiyecek Sil</h4>
+      <label>Yiyecek</label>
+      <select id="deleteFood"></select>
+      <button class="btn danger" onclick="confirmDeleteFood()">Sil</button>
+    </div>
+
+    <div class="section">
+      <h4>⭐ Favori 15</h4>
+      <p class="hint">Ana sayfadaki hızlı erişim butonları. Yiyecek adını yazın.</p>
+      <div id="fav-inputs"></div>
+      <button class="btn" onclick="saveFavorites()">Favorileri Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   VERİ
+   ========================================================= */
+const ADMIN_PASSWORD = "omurmete";
+
+const defaultFoods = [
+ {name:"Pide",type:"gram",carbPerGram:0.4},
+ {name:"Pişi",type:"gram",carbPerGram:0.4},
+ {name:"Baklava Cevizli Dilim",type:"adet",carbPerUnit:15},
+ {name:"Baklava Fıstıklı Dilim",type:"adet",carbPerUnit:20},
+ {name:"Dondurma Top",type:"adet",carbPerUnit:25},
+ {name:"Karpuz",type:"gram",carbPerGram:0.08},
+ {name:"Kavun",type:"gram",carbPerGram:0.08},
+ {name:"Kek",type:"gram",carbPerGram:0.45},
+ {name:"Kıbrıs Tatlısı",type:"gram",carbPerGram:0.29},
+ {name:"Krep Adet",type:"adet",carbPerUnit:15},
+ {name:"Mandalina Adet",type:"adet",carbPerUnit:10},
+ {name:"Muz İthal Adet",type:"adet",carbPerUnit:15},
+ {name:"Muz Yerli Adet",type:"adet",carbPerUnit:10},
+ {name:"Pasta Pastaban",type:"gram",carbPerGram:0.5},
+ {name:"Puding (1 kase)",type:"adet",carbPerUnit:25},
+ {name:"Waffle Pastanecim Adet",type:"adet",carbPerUnit:50},
+ {name:"Yaş Pasta Migros",type:"gram",carbPerGram:0.45},
+ {name:"Bazlama",type:"gram",carbPerGram:0.5},
+ {name:"Börek",type:"gram",carbPerGram:0.2},
+ {name:"Ekmek",type:"gram",carbPerGram:0.6},
+ {name:"Kaşar Dilim",type:"adet",carbPerUnit:2.5},
+ {name:"Mantı",type:"gram",carbPerGram:0.35},
+ {name:"Makarna",type:"gram",carbPerGram:0.25},
+ {name:"Patates Kzrtm",type:"gram",carbPerGram:0.3},
+ {name:"Patates Kzrtm Hazır",type:"gram",carbPerGram:0.2},
+ {name:"Patatesli Yumurta",type:"gram",carbPerGram:0.2},
+ {name:"Pilav",type:"gram",carbPerGram:0.28},
+ {name:"Salam Dilim",type:"adet",carbPerUnit:2.5},
+ {name:"Simit",type:"gram",carbPerGram:0.55},
+ {name:"Tavuk Lavaş Dürüm",type:"adet",carbPerUnit:70}
+];
+
+const extraFoods_v3 = [
+ {name:"Kek Ev Yapımı",type:"gram",carbPerGram:0.52},
+ {name:"Pilav 4 Kaşık",type:"adet",carbPerUnit:15},
+ {name:"Bulgur Pilavı",type:"gram",carbPerGram:0.2},
+ {name:"Halley Muzlu Adet",type:"adet",carbPerUnit:18},
+ {name:"Poğaça Adet",type:"adet",carbPerUnit:25},
+ {name:"Kısır",type:"gram",carbPerGram:0.2},
+ {name:"Küçük Sosis Adet",type:"adet",carbPerUnit:2},
+ {name:"Yağlama",type:"gram",carbPerGram:0.25},
+ {name:"Aliye Abla Az Kaşarlı Tost",type:"adet",carbPerUnit:35},
+ {name:"Migros Pizza",type:"gram",carbPerGram:0.25},
+ {name:"McDonalds Çilekli Milkshake",type:"adet",carbPerUnit:40},
+ {name:"Kızarmış Ekmek Uno",type:"gram",carbPerGram:0.5},
+ {name:"Jelibon Adet",type:"adet",carbPerUnit:2.5},
+ {name:"Migros Küçük Baklava Adet",type:"adet",carbPerUnit:5},
+ {name:"Lokma Tatlısı Adet",type:"adet",carbPerUnit:3},
+ {name:"Aspava Mezeler",type:"adet",carbPerUnit:25},
+ {name:"Aspava Adana",type:"adet",carbPerUnit:60},
+ {name:"Burger King Kids Menü (ayran+külah)",type:"adet",carbPerUnit:65},
+ {name:"Torku No1 Gofret",type:"adet",carbPerUnit:25},
+ {name:"Napoliten Adet",type:"adet",carbPerUnit:4},
+ {name:"Süt Çay Bardağı",type:"adet",carbPerUnit:5},
+ {name:"Süt Su Bardağı",type:"adet",carbPerUnit:10},
+ {name:"Elma Adet",type:"adet",carbPerUnit:20}
+];
+defaultFoods.push(...extraFoods_v3);
+
+const defaultFavorites = ["Ekmek","Makarna","Pilav","Pide","Simit","Patates Kzrtm","Bazlama","Mantı","Börek","Kek","Yaş Pasta Migros","Patatesli Yumurta","Kaşar Dilim","Mandalina Adet","Muz Yerli Adet"];
+
+let foods = JSON.parse(localStorage.getItem("foods_v2")) || defaultFoods;
+// Yeni eklenen yiyecekleri, daha önce kullanılan telefonlara da bir kez ekle
+if(localStorage.getItem("foods_extra_v3")!=="1"){
+  const have = new Set(foods.map(f=>f.name.toLocaleLowerCase("tr")));
+  extraFoods_v3.forEach(f=>{ if(!have.has(f.name.toLocaleLowerCase("tr"))) foods.push(f); });
+  localStorage.setItem("foods_v2", JSON.stringify(foods));
+  localStorage.setItem("foods_extra_v3","1");
+}
+// 13.12.2026 değer düzeltmeleri (bir kez)
+if(localStorage.getItem("foods_fix_v3")!=="1"){
+  foods.forEach(f=>{
+    if(f.name==="Puding (1 kase)") f.carbPerUnit = 25;
+    if(f.name==="Simit") f.carbPerGram = 0.55;
+  });
+  localStorage.setItem("foods_v2", JSON.stringify(foods));
+  localStorage.setItem("foods_fix_v3","1");
+}
+let favorites = JSON.parse(localStorage.getItem("favorites_v2")) || defaultFavorites;
+// Önceki sürümlerde kaydedilmiş 10'luk favori listesini yeni varsayılanlardan tamamla (mevcut seçimleri korur)
+if(favorites.length < 15){
+  defaultFavorites.forEach(name=>{
+    if(favorites.length < 15 && !favorites.includes(name)) favorites.push(name);
+  });
+  localStorage.setItem("favorites_v2", JSON.stringify(favorites));
+}
+let settings = JSON.parse(localStorage.getItem("mm_settings")) || {};
+let menu = JSON.parse(localStorage.getItem("current_menu_v1")) || [];
+let selectedFoodIndex = null;
+
+function saveFoods(){ localStorage.setItem("foods_v2", JSON.stringify(foods)); renderAll(); }
+function saveFavoritesToStorage(){ localStorage.setItem("favorites_v2", JSON.stringify(favorites)); renderFavorites(); }
+function saveSettings(){ localStorage.setItem("mm_settings", JSON.stringify(settings)); }
+function saveMenu(){ localStorage.setItem("current_menu_v1", JSON.stringify(menu)); renderMenu(); }
+
+/* =========================================================
+   ARAMA + HESAPLAYICI
+   ========================================================= */
+const searchInput = document.getElementById("food-search");
+const suggBox = document.getElementById("food-suggestions");
+
+searchInput.addEventListener("input", ()=>{
+  const q = searchInput.value.trim().toLocaleLowerCase('tr');
+  if(!q){ suggBox.style.display="none"; return; }
+  const matches = foods
+    .map((f,i)=>({f,i}))
+    .filter(x=>x.f.name.toLocaleLowerCase('tr').includes(q))
+    .slice(0,8);
+  if(!matches.length){ suggBox.innerHTML = "<div style='color:#888'>Sonuç yok</div>"; suggBox.style.display="block"; return; }
+  suggBox.innerHTML = matches.map(x=>
+    `<div onclick="selectFood(${x.i})">${x.f.name}</div>`
+  ).join("");
+  suggBox.style.display="block";
+});
+document.addEventListener("click",(e)=>{
+  if(!e.target.closest(".search-wrap")) suggBox.style.display="none";
+});
+
+function selectFood(index){
+  selectedFoodIndex = index;
+  const f = foods[index];
+  document.getElementById("selected-food-name").textContent = f.name;
+  document.getElementById("selected-food-info").textContent =
+    f.type==="gram" ? `100g = ${Math.round(f.carbPerGram*100)}g KH` : `1 adet = ${f.carbPerUnit}g KH`;
+  document.getElementById("selected-food-box").classList.add("show");
+  searchInput.value = "";
+  suggBox.style.display = "none";
+  document.getElementById("amount-input").focus();
+  calculate();
+}
+function clearSelection(){
+  selectedFoodIndex = null;
+  document.getElementById("selected-food-box").classList.remove("show");
+  document.getElementById("amount-input").value = "";
+  calculate();
+}
+function currentCarb(){
+  const amount = parseFloat(document.getElementById("amount-input").value);
+  if(selectedFoodIndex===null || !amount) return 0;
+  const f = foods[selectedFoodIndex];
+  return f.type==="gram" ? amount*f.carbPerGram : amount*f.carbPerUnit;
+}
+function calculate(){
+  const amount = parseFloat(document.getElementById("amount-input").value);
+  let sub = "";
+  if(selectedFoodIndex!==null && amount){
+    const f = foods[selectedFoodIndex];
+    sub = `${f.name} · ${amount}${f.type==="gram"?"g":" adet"}`;
+  }
+  document.getElementById("carb-result").textContent = "Karbonhidrat: " + Math.round(currentCarb()) + " g";
+  document.getElementById("carb-sub").textContent = sub;
+}
+document.getElementById("amount-input").addEventListener("input", calculate);
+
+/* =========================================================
+   MENÜ
+   ========================================================= */
+function addToMenu(){
+  const amount = parseFloat(document.getElementById("amount-input").value);
+  if(selectedFoodIndex===null || !amount){ alert("Önce bir yiyecek seçip miktar girin"); return; }
+  const f = foods[selectedFoodIndex];
+  menu.push({
+    name: f.name,
+    amount: amount,
+    unit: f.type==="gram"?"g":"adet",
+    carb: Math.round(currentCarb())
+  });
+  saveMenu();
+  clearSelection();
+}
+function removeMenuItem(i){
+  menu.splice(i,1);
+  saveMenu();
+}
+function clearMenu(){
+  menu = [];
+  saveMenu();
+}
+function renderMenu(){
+  const wrap = document.getElementById("menu-list");
+  const totalBox = document.getElementById("menu-total");
+  const clearBtn = document.getElementById("menu-clear-btn");
+  wrap.innerHTML = menu.map((m,i)=>`
+    <div class="menu-item">
+      <div><div class="mi-name">${m.name}</div><div class="mi-detail">${m.amount} ${m.unit} · ${m.carb} g KH</div></div>
+      <button class="mi-remove" onclick="removeMenuItem(${i})">✕</button>
+    </div>
+  `).join("");
+  if(menu.length){
+    const total = menu.reduce((s,m)=>s+m.carb,0);
+    document.getElementById("menu-total-val").textContent = total + " g";
+    totalBox.style.display = "flex";
+    clearBtn.style.display = "block";
+  } else {
+    totalBox.style.display = "none";
+    clearBtn.style.display = "none";
+  }
+}
+
+/* =========================================================
+   FAVORİLER
+   ========================================================= */
+function renderFavorites(){
+  const grid = document.getElementById("fav-grid");
+  const emojiFor = n=>{
+    n=n.toLocaleLowerCase('tr');
+    if(n.includes("ekmek")||n.includes("pide")||n.includes("simit")||n.includes("bazlama")) return "🍞";
+    if(n.includes("makarna")||n.includes("mantı")) return "🍝";
+    if(n.includes("pilav")) return "🍚";
+    if(n.includes("patates")) return "🍟";
+    if(n.includes("börek")) return "🥟";
+    if(n.includes("kek")||n.includes("pasta")||n.includes("tatlı")||n.includes("baklava")) return "🍰";
+    return "🍽️";
+  };
+  grid.innerHTML = favorites.map(name=>{
+    const idx = foods.findIndex(f=>f.name===name);
+    if(idx===-1) return "";
+    return `<div class="fav-btn" onclick="selectFood(${idx})">
+      <span class="fav-emoji">${emojiFor(name)}</span>${name}
+    </div>`;
+  }).join("");
+}
+
+/* =========================================================
+   AYARLAR — Yiyecek yönetimi
+   ========================================================= */
+function sortedFoods(){ return foods.map((f,i)=>({f,i})).sort((a,b)=>a.f.name.localeCompare(b.f.name,'tr')); }
+
+function populateDeleteList(){
+  const sel = document.getElementById("deleteFood");
+  sel.innerHTML = sortedFoods().map(x=>`<option value="${x.i}">${x.f.name}</option>`).join("");
+}
+
+function confirmAddFood(){
+  const name = document.getElementById("newName").value.trim();
+  const type = document.getElementById("newType").value;
+  const carb = parseFloat(document.getElementById("newCarb").value);
+  if(!name || isNaN(carb)){ alert("Bilgileri doldurun"); return; }
+  const pass = prompt("Eklemek için şifre girin");
+  if(pass !== ADMIN_PASSWORD){ alert("Şifre yanlış"); return; }
+  const food = {name, type};
+  if(type==="gram") food.carbPerGram = carb/100; else food.carbPerUnit = carb;
+  foods.push(food);
+  saveFoods();
+  document.getElementById("newName").value="";
+  document.getElementById("newCarb").value="";
+  alert("Eklendi");
+}
+function confirmDeleteFood(){
+  const index = document.getElementById("deleteFood").value;
+  if(index==="") return;
+  const pass = prompt("Silmek için şifre girin");
+  if(pass !== ADMIN_PASSWORD){ alert("Şifre yanlış"); return; }
+  foods.splice(index,1);
+  saveFoods();
+  alert("Silindi");
+}
+
+function renderFavInputs(){
+  const wrap = document.getElementById("fav-inputs");
+  wrap.innerHTML = favorites.map((name,i)=>`
+    <div class="fav-input-wrap">
+      <input type="text" value="${name}" data-fav-idx="${i}" autocomplete="off" oninput="showFavSuggestions(this)">
+      <div class="fav-suggestions"></div>
+    </div>
+  `).join("");
+}
+function showFavSuggestions(input){
+  const box = input.nextElementSibling;
+  const q = input.value.trim().toLocaleLowerCase('tr');
+  if(!q){ box.style.display="none"; return; }
+  const matches = foods.filter(f=>f.name.toLocaleLowerCase('tr').includes(q)).slice(0,6);
+  if(!matches.length){ box.style.display="none"; return; }
+  box.innerHTML = matches.map(f=>
+    `<div data-name="${f.name.replace(/"/g,"&quot;")}">${f.name}</div>`
+  ).join("");
+  box.style.display = "block";
+}
+document.addEventListener("click", (e)=>{
+  if(e.target.closest(".fav-suggestions") && e.target.dataset.name!==undefined){
+    const box = e.target.closest(".fav-suggestions");
+    const input = box.previousElementSibling;
+    input.value = e.target.dataset.name;
+    box.style.display = "none";
+    return;
+  }
+  if(!e.target.closest(".fav-input-wrap")){
+    document.querySelectorAll(".fav-suggestions").forEach(b=>b.style.display="none");
+  }
+});
+function saveFavorites(){
+  const inputs = document.querySelectorAll("[data-fav-idx]");
+  const names = Array.from(inputs).map(i=>i.value.trim()).filter(Boolean);
+  const valid = names.filter(n=>foods.some(f=>f.name===n));
+  if(valid.length !== names.length){ alert("Bazı isimler yiyecek listesinde bulunamadı, kontrol edin."); }
+  favorites = valid.slice(0,15);
+  saveFavoritesToStorage();
+  alert("Favoriler kaydedildi");
+}
+
+function renderAll(){ populateDeleteList(); renderFavorites(); renderFavInputs(); renderMenu(); }
+renderAll();
+
+/* =========================================================
+   MODAL YARDIMCI
+   ========================================================= */
+function openModal(id){
+  document.getElementById(id).classList.add("open");
+  if(id==="smsModal") renderSmsCommands();
+  if(id==="scheduleModal") renderSchedule();
+}
+function closeModal(id){ document.getElementById(id).classList.remove("open"); }
+
+/* =========================================================
+   SMS KOMUTLARI
+   ========================================================= */
+const smsGroups = [
+ {title:"📊 CGM (Glukoz)", color:"#0277bd", items:[
+   ["BG","Hayır","Son glukoz, değişim yönü ve aktif insülini (IOB) gösterir."],
+   ["CAL 5.6/90","Evet","CGM'i belirtilen değerle kalibre eder (AAPS'te kurulu olmalı)."]
+ ]},
+ {title:"💧 Pompa", color:"#546e7a", items:[
+   ["PUMP","Hayır","Pompa durumu: bağlantı, geçici bazal, IOB, rezervuar, pil."],
+   ["PUMP DISCONNECT 30","Evet","Pompayı 30 dk bağlantısız bırakır."],
+   ["PUMP CONNECT","Evet","Pompayı yeniden bağlar."]
+ ]},
+ {title:"⚙️ Bazal", color:"#ef6c00", items:[
+   ["BASAL 0.3","Evet","0.3 U/saat, 30 dk geçici bazal başlatır."],
+   ["BASAL 0.3 20","Evet","0.3 U/saat, 20 dk geçici bazal başlatır."],
+   ["BASAL 30%","Evet","%30 oranında, 30 dk geçici bazal başlatır."],
+   ["BASAL 30% 50","Evet","%30 oranında, 50 dk geçici bazal başlatır."],
+   ["BASAL STOP/CANCEL","Evet","Geçici bazalı durdurur."]
+ ]},
+ {title:"🔁 Döngü (Loop)", color:"#2e7d32", items:[
+   ["LOOP STATUS","Hayır","Loop'un anlık durumunu gösterir."],
+   ["LOOP STOP/DISABLE","Evet","Loop'u devre dışı bırakır."],
+   ["LOOP START/ENABLE","Evet","Loop'u etkinleştirir."],
+   ["LOOP SUSPEND 20","Evet","Loop'u 20 dk askıya alır."],
+   ["LOOP RESUME","Evet","Askıyı erken bitirir."],
+   ["LOOP CLOSED","Evet","Modu Kapalı Döngü yapar."],
+   ["LOOP LGS","Evet","Modu Düşük Glukozda Askıya Alma yapar."]
+ ]},
+ {title:"💉 Bolus", color:"#c62828", items:[
+   ["BOLUS 1.2","Evet","1.2 ünite bolus verir. Son bolustan 15 dk geçmeliydi."],
+   ["BOLUS 0.60 MEAL","Evet","0.6 ünite bolus + Yakında Yemek hedefini ayarlar."],
+   ["CARBS 5","Evet","Bolussuz 5g karbonhidrat girer."],
+   ["CARBS 5 17:35","Evet","Belirtilen saatte 5g karbonhidrat girer."],
+   ["EXTENDED 2 120","Evet","2 üniteyi 120 dk'ya yayılı extended bolus başlatır."],
+   ["EXTENDED STOP/CANCEL","Evet","Extended bolusu durdurur."]
+ ]},
+ {title:"📋 Profil", color:"#6a1b9a", items:[
+   ["PROFILE STATUS","Hayır","Aktif profili ve yüzdesini gösterir."],
+   ["PROFILE LIST","Hayır","Tüm profilleri numaralı listeler."],
+   ["PROFILE 1","Evet","Listedeki 1. profile geçer."],
+   ["PROFILE 2 30","Evet","2. profile %30 oranıyla geçer."]
+ ]},
+ {title:"🎯 Geçici Hedef", color:"#00838f", items:[
+   ["TARGET MEAL/ACTIVITY/HYPO","Evet","İlgili geçici hedefi ayarlar."],
+   ["TARGET STOP/CANCEL","Evet","Geçici hedefi iptal eder."]
+ ]},
+ {title:"🔧 Diğer", color:"#757575", items:[
+   ["TREATMENTS REFRESH","Hayır","Nightscout'tan verileri yeniler."],
+   ["AAPSCLIENT RESTART","Hayır","AAPSClient/Nightscout iletişimini yeniden başlatır."],
+   ["RESTART","Hayır","AAPS'i yeniden başlatır."],
+   ["SMS DISABLE/STOP","Hayır","SMS servisini kapatır (yalnızca ana telefondan açılır!)."],
+   ["HELP","Hayır","Tüm komut kategorilerini listeler."]
+ ]}
+];
+function renderSmsCommands(){
+  const wrap = document.getElementById("sms-list");
+  wrap.innerHTML = smsGroups.map(g=>`
+    <div class="sms-group">
+      <div class="sms-group-h" style="background:${g.color}">${g.title}</div>
+      ${g.items.map(it=>`
+        <div class="sms-row">
+          <code>${it[0]}</code>
+          <span class="tag ${it[1]==='Evet'?'auth':'noauth'}">${it[1]==='Evet'?'KOD GEREKİR':'DOĞRUDAN'}</span>
+          <p>${it[2]}</p>
+        </div>
+      `).join("")}
+    </div>
+  `).join("");
+}
+
+/* =========================================================
+   DERS PROGRAMI (+ büyütme)
+   ========================================================= */
+function renderSchedule(){
+  const img = document.getElementById("schedule-img");
+  const empty = document.getElementById("schedule-empty");
+  const hint = document.getElementById("schedule-hint");
+  if(settings.scheduleImage){
+    img.src = settings.scheduleImage;
+    img.style.display = "block";
+    hint.style.display = "block";
+    empty.style.display = "none";
+  } else {
+    img.style.display = "none";
+    hint.style.display = "none";
+    empty.style.display = "block";
+  }
+}
+function saveScheduleImage(){
+  const file = document.getElementById("schedule-file").files[0];
+  if(!file){ alert("Bir resim seçin"); return; }
+  const pass = prompt("Kaydetmek için şifre girin");
+  if(pass !== ADMIN_PASSWORD){ alert("Şifre yanlış"); return; }
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    settings.scheduleImage = reader.result;
+    saveSettings();
+    renderSchedule();
+    alert("Kaydedildi");
+  };
+  reader.readAsDataURL(file);
+}
+function removeScheduleImage(){
+  const pass = prompt("Kaldırmak için şifre girin");
+  if(pass !== ADMIN_PASSWORD){ alert("Şifre yanlış"); return; }
+  delete settings.scheduleImage;
+  saveSettings();
+  renderSchedule();
+}
+function openScheduleLightbox(){
+  if(!settings.scheduleImage) return;
+  const overlay = document.createElement("div");
+  overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:2000;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none";
+  const img = document.createElement("img");
+  img.src = settings.scheduleImage;
+  img.style.cssText = "max-width:100%;max-height:100%;border-radius:10px;touch-action:none;will-change:transform;";
+  overlay.appendChild(img);
+
+  const closeBtn = document.createElement("button");
+  closeBtn.textContent = "✕";
+  closeBtn.style.cssText = "position:absolute;top:16px;right:16px;background:rgba(255,255,255,0.18);color:#fff;border:none;width:42px;height:42px;border-radius:21px;font-size:1.2rem;z-index:2001";
+  closeBtn.onclick = ()=>overlay.remove();
+  overlay.appendChild(closeBtn);
+
+  document.body.appendChild(overlay);
+
+  // Pinch-zoom ve tek parmakla kaydırma
+  let scale=1, startDist=0, startScale=1;
+  let posX=0, posY=0, startX=0, startY=0, panning=false, lastTap=0;
+
+  function dist(a,b){ return Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY); }
+  function applyTransform(){
+    img.style.transform = `translate(${posX}px, ${posY}px) scale(${scale})`;
+  }
+  overlay.addEventListener("touchstart", e=>{
+    if(e.touches.length===2){
+      startDist = dist(e.touches[0], e.touches[1]);
+      startScale = scale;
+      panning = false;
+    } else if(e.touches.length===1){
+      if(scale>1){
+        panning = true;
+        startX = e.touches[0].clientX - posX;
+        startY = e.touches[0].clientY - posY;
+      } else {
+        const now = Date.now();
+        if(now - lastTap < 300){
+          scale = 2.5;
+          posX = 0; posY = 0;
+          applyTransform();
+        }
+        lastTap = now;
+      }
+    }
+  }, {passive:true});
+  overlay.addEventListener("touchmove", e=>{
+    if(e.touches.length===2){
+      const newDist = dist(e.touches[0], e.touches[1]);
+      scale = Math.min(5, Math.max(1, startScale * (newDist/startDist)));
+      if(scale===1){ posX=0; posY=0; }
+      applyTransform();
+    } else if(e.touches.length===1 && panning){
+      posX = e.touches[0].clientX - startX;
+      posY = e.touches[0].clientY - startY;
+      applyTransform();
+    }
+  }, {passive:true});
+  overlay.addEventListener("touchend", e=>{
+    if(e.touches.length===0) panning=false;
+  });
+}
+
+// Android tarayıcılarda tek "click" olayının bazen tetiklenmemesi ihtimaline karşı
+// hem click hem touchend ile bağlanıp, çift açılmayı zaman aşımıyla engelliyoruz.
+(function bindScheduleImageOpen(){
+  const img = document.getElementById("schedule-img");
+  if(!img) return;
+  let lastOpen = 0;
+  const trigger = ()=>{
+    const now = Date.now();
+    if(now - lastOpen < 500) return;
+    lastOpen = now;
+    try{ openScheduleLightbox(); }catch(e){ console.error("schedule lightbox error", e); }
+  };
+  img.addEventListener("click", trigger);
+  img.addEventListener("touchend", (e)=>{ e.preventDefault(); trigger(); }, {passive:false});
+})();
+
+/* =========================================================
+   YEMEK ARA (internet, anahtarsız)
+   ========================================================= */
+function openWebSearch(){
+  const q = document.getElementById("search-query").value.trim();
+  if(!q){ alert("Aranacak yemeği yazın (örn. 165 gr türlü)"); return; }
+  const query = encodeURIComponent(q + " kaç gram karbonhidrat");
+  const engine = document.getElementById("search-engine").value;
+  let url;
+  if(engine==="yandex") url = "https://yandex.com/search/?text="+query;
+  else url = "https://www.google.com/search?q="+query;
+  window.open(url, "_blank");
+  if(!document.getElementById("found-name").value) document.getElementById("found-name").value = q;
+}
+function openNePisirsem(){
+  window.open("https://www.nefisyemektarifleri.com/bugun-ne-pisirsem/", "_blank");
+}
+function addFoundFoodToList(){
+  const name = document.getElementById("found-name").value.trim();
+  const type = document.getElementById("found-type").value;
+  const carb = parseFloat(document.getElementById("found-carb").value);
+  if(!name || isNaN(carb)){ alert("Yemek adı ve karbonhidrat değerini girin"); return; }
+  const pass = prompt("Yeni yiyeceği listeye eklemek için şifre girin");
+  if(pass !== ADMIN_PASSWORD){ alert("Şifre yanlış"); return; }
+  const food = {name, type};
+  if(type==="gram") food.carbPerGram = carb/100; else food.carbPerUnit = carb;
+  foods.push(food);
+  saveFoods();
+  selectFood(foods.length-1);
+  document.getElementById("found-name").value = "";
+  document.getElementById("found-carb").value = "";
+  document.getElementById("search-query").value = "";
+}
+
+/* =========================================================
+   M-BOT — Nightscout paneli ve hızlı kayıt
+   ========================================================= */
+const NS_URL = "https://mete.10be.de";
+const MB_ITEMS = {
+  js_sip:  {title:"🧃 Meyve suyu — 2-3 yudum", kind:"carb", carbs:5,  label:"Meyve suyu 2-3 yudum"},
+  js_half: {title:"🧃 Meyve suyu — yarım kutu", kind:"carb", carbs:9,  label:"Meyve suyu yarım kutu"},
+  js_full: {title:"🧃 Meyve suyu — 1 kutu",     kind:"carb", carbs:18, label:"Meyve suyu 1 kutu"},
+  napo:    {title:"🍫 Napoliten",               kind:"carb", carbs:4,  label:"Napoliten", perUnit:true},
+  milk_s:  {title:"🥛 Süt — 1 çay bardağı",     kind:"carb", carbs:5,  label:"Süt 1 çay bardağı"},
+  milk_l:  {title:"🥛 Süt — 1 su bardağı",      kind:"carb", carbs:10, label:"Süt 1 su bardağı"},
+  banana:  {title:"🍌 Muz",                     kind:"carb", carbs:15, label:"Muz", perUnit:true},
+  apple:   {title:"🍎 Elma",                    kind:"carb", carbs:20, label:"Elma", perUnit:true},
+  pe:      {title:"🏃 Beden dersi",             kind:"act",  label:"Beden dersi", dur:40},
+  sport:   {title:"⚽ Spor",                    kind:"act",  label:"Spor", dur:60},
+  walk:    {title:"🚶 Yürüyüş",                 kind:"act",  label:"Yürüyüş (şeker düşürmek için)", dur:20},
+  note:    {title:"📝 Not",                     kind:"note", label:"Not"}
+};
+let mbSettings = JSON.parse(localStorage.getItem("mbot_v1") || "{}");
+let mbState = {};
+let mbLastLoad = 0;
+
+function mbEsc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
+function mbTokenQ(sep){ return mbSettings.token ? (sep+"token="+encodeURIComponent(mbSettings.token)) : ""; }
+async function mbGet(path){
+  const r = await fetch(NS_URL+path+mbTokenQ(path.includes("?")?"&":"?"), {cache:"no-store"});
+  if(!r.ok) throw new Error("HTTP "+r.status);
+  return r.json();
+}
+function mbFmtTime(ms){ const d=new Date(ms); return d.toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}); }
+function mbAgo(ms){ const m=Math.round((Date.now()-ms)/60000); return m<1?"şimdi":m+" dk önce"; }
+const MB_ARROWS = {DoubleUp:"⇈",SingleUp:"↑",FortyFiveUp:"↗",Flat:"→",FortyFiveDown:"↘",SingleDown:"↓",DoubleDown:"⇊"};
+function mbTirColor(p){ return p>=90?"var(--green)":p>=75?"#7aa83a":p>=60?"var(--orange)":"var(--red)"; }
+
+async function mbLoad(force){
+  if(!force && Date.now()-mbLastLoad < 50000) return;
+  mbLastLoad = Date.now();
+  const meta = document.getElementById("mb-meta");
+  try{
+    const midnight = new Date(); midnight.setHours(0,0,0,0);
+    const weekStart = midnight.getTime() - 6*86400000;
+    const [entries, ds, tr] = await Promise.all([
+      mbGet("/api/v1/entries/sgv.json?find[date][$gte]="+weekStart+"&count=2300"),
+      mbGet("/api/v1/devicestatus.json?count=1"),
+      mbGet("/api/v1/treatments.json?find[created_at][$gte]="+new Date(Date.now()-24*3600000).toISOString()+"&count=300")
+    ]);
+    mbState.treatments = tr;
+    // Anlık değer
+    const last = entries[0];
+    const bgEl = document.getElementById("mb-bg");
+    if(last){
+      const prev = entries[1];
+      const delta = prev ? last.sgv - prev.sgv : null;
+      const stale = Date.now()-last.date > 15*60000;
+      bgEl.className = "mb-bg " + (last.sgv<70?"low":last.sgv>180?"high":"ok");
+      bgEl.innerHTML = last.sgv + "<small>"+(MB_ARROWS[last.direction]||"")+"</small>";
+      if(stale) bgEl.style.opacity = .45; else bgEl.style.opacity = 1;
+      const s = ds[0] && ds[0].openaps ? ds[0].openaps : {};
+      const iob = s.iob && s.iob.iob!=null ? s.iob.iob : (s.suggested && s.suggested.IOB);
+      const cob = s.suggested ? s.suggested.COB : null;
+      meta.innerHTML =
+        (delta!=null?("<b>"+(delta>0?"+":"")+delta+"</b> mg/dl · "):"") + mbAgo(last.date) + (stale?" ⚠️":"") + "<br>" +
+        "AİNS <b>"+(iob!=null?Number(iob).toFixed(2)+" Ü":"—")+"</b> · AKRB <b>"+(cob!=null?Math.round(cob)+" g":"—")+"</b>";
+    } else { meta.textContent = "Veri yok"; }
+    // Bugün ve 7 gün
+    const days = [];
+    for(let i=6;i>=0;i--){
+      const start = midnight.getTime()-i*86400000, end = start+86400000;
+      const v = entries.filter(e=>e.date>=start && e.date<end).map(e=>e.sgv);
+      const inR = v.filter(x=>x>=70&&x<=180).length;
+      const low = v.filter(x=>x<70).length;
+      days.push({start, n:v.length, tir: v.length? inR/v.length*100 : null, low: v.length? low/v.length*100:0});
+    }
+    const today = days[6];
+    const tirEl = document.getElementById("mb-tir-val");
+    if(today.tir!=null){
+      tirEl.textContent = "%"+Math.round(today.tir);
+      const bar = document.getElementById("mb-tir-bar");
+      bar.style.width = Math.min(100,today.tir)+"%"; bar.style.background = mbTirColor(today.tir);
+      document.getElementById("mb-tir-sub").textContent = "70 altı %"+today.low.toFixed(0)+" · "+today.n+" ölçüm";
+    }
+    const names = ["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"];
+    document.getElementById("mb-week").innerHTML = days.map(d=>{
+      const h = d.tir==null?2:Math.max(3,d.tir*0.32);
+      return "<div title='"+(d.tir==null?"veri yok":"%"+Math.round(d.tir))+"'><span style='font-weight:700;color:var(--ink)'>"+(d.tir==null?"":Math.round(d.tir))+"</span><i style='height:"+h+"px;background:"+(d.tir==null?"#ddd":mbTirColor(d.tir))+"'></i>"+names[new Date(d.start).getDay()]+"</div>";
+    }).join("");
+    mbRenderLast();
+  }catch(e){
+    meta.innerHTML = "Nightscout'a ulaşılamadı ("+mbEsc(e.message)+")";
+  }
+  document.getElementById("mb-setup-warn").style.display = (mbSettings.who && mbSettings.token) ? "none" : "block";
+}
+
+function mbRenderLast(){
+  const tr = (mbState.treatments||[]).filter(t=>
+    (t.notes && String(t.notes).indexOf("[M-Bot]")===0) || t.eventType==="Exercise" || t.eventType==="Note" ||
+    (t.carbs && !t.insulin)
+  ).slice(0,5);
+  const el = document.getElementById("mb-last");
+  if(!tr.length){ el.innerHTML = ""; return; }
+  el.innerHTML = "<div class='mini-label'>Son girişler (24 saat)</div>" + tr.map(t=>{
+    const txt = t.notes ? String(t.notes).replace(/^\[M-Bot\]\s*/,"") : (t.eventType + (t.carbs?" "+t.carbs+" g":""));
+    const who = t.enteredBy ? " · "+String(t.enteredBy).replace(/^M-Bot\//,"") : "";
+    return "<div class='mb-last-item'><span>"+mbEsc(txt)+(t.carbs&&t.notes?" ("+t.carbs+" g)":"")+"</span><span>"+mbFmtTime(new Date(t.created_at).getTime())+mbEsc(who)+"</span></div>";
+  }).join("");
+}
+
+/* --- Giriş penceresi --- */
+let mbCur = null;
+function mbChips(id, opts, selected, onPick){
+  const el = document.getElementById(id);
+  el.innerHTML = "";
+  opts.forEach(o=>{
+    const b = document.createElement("button");
+    b.type="button"; b.className = "chip"+(o.v===selected?" on":""); b.textContent = o.t;
+    b.onclick = ()=>{ [...el.children].forEach(c=>c.classList.remove("on")); b.classList.add("on"); onPick(o.v); mbUpdateSum(); };
+    el.appendChild(b);
+  });
+}
+function mbOpen(key){
+  const it = MB_ITEMS[key];
+  mbCur = {key, it, count:1, reason: null, dur: it.dur||30, minus:0};
+  document.getElementById("mb-m-title").textContent = it.title;
+  document.getElementById("mb-m-note").value = "";
+  document.getElementById("mb-m-warn").style.display = "none";
+  document.getElementById("mb-m-count-wrap").style.display = it.perUnit ? "block" : "none";
+  document.getElementById("mb-m-reason-wrap").style.display = it.kind==="carb" ? "block" : "none";
+  document.getElementById("mb-m-dur-wrap").style.display = it.kind==="act" ? "block" : "none";
+  if(it.perUnit) mbChips("mb-m-count", [1,2,3,4].map(n=>({v:n,t:n+" adet"})), 1, v=>mbCur.count=v);
+  if(it.kind==="carb") mbChips("mb-m-reason", [{v:"low",t:"⬇️ Düşük için"},{v:"snack",t:"🍪 Atıştırma"}], null, v=>mbCur.reason=v);
+  if(it.kind==="act") mbChips("mb-m-dur", [15,20,30,40,45,60,90].map(n=>({v:n,t:n+" dk"})), mbCur.dur, v=>mbCur.dur=v);
+  mbChips("mb-m-when", [0,10,20,30,45,60].map(n=>({v:n,t:n===0?"Şimdi":n+" dk önce"})), 0, v=>mbCur.minus=v);
+  document.getElementById("mb-m-hint").textContent = it.kind==="carb"
+    ? "Karbonhidrat Nightscout üzerinden AAPS'e de geçer. Aynı şeyi ayrıca AAPS'e girmeyin."
+    : (it.kind==="act" ? "Sadece not olarak kaydedilir, pompa ayarlarını değiştirmez." : "Sadece not olarak kaydedilir.");
+  mbUpdateSum();
+  openModal("mbModal");
+  mbDupCheck();
+}
+function mbCarbs(){ return mbCur.it.perUnit ? Math.round(mbCur.it.carbs*mbCur.count*10)/10 : mbCur.it.carbs; }
+function mbUpdateSum(){
+  if(!mbCur) return;
+  const it = mbCur.it, t = Date.now()-mbCur.minus*60000;
+  let s = "";
+  if(it.kind==="carb") s = (it.perUnit? mbCur.count+" × "+it.label : it.label) + " — " + String(mbCarbs()).replace(".",",")+" g karbonhidrat";
+  else if(it.kind==="act") s = it.label+" — "+mbCur.dur+" dk";
+  else s = "Serbest not";
+  document.getElementById("mb-m-sum").textContent = s;
+  document.getElementById("mb-m-who").textContent = "🕒 "+mbFmtTime(t)+" · 👤 "+(mbSettings.who||"kullanıcı seçilmedi");
+}
+function mbDupCheck(){
+  const it = mbCur.it, now = Date.now();
+  const recent = (mbState.treatments||[]).filter(t=>{
+    const dt = now - new Date(t.created_at).getTime();
+    if(dt>20*60000 || dt<-5*60000) return false;
+    if(it.kind==="carb") return t.carbs>0;
+    if(it.kind==="act") return t.eventType==="Exercise";
+    return false;
+  });
+  if(recent.length){
+    const t = recent[0];
+    const w = document.getElementById("mb-m-warn");
+    w.innerHTML = "⚠️ "+mbFmtTime(new Date(t.created_at).getTime())+" saatinde zaten bir giriş var"+
+      (t.carbs?" ("+t.carbs+" g"+(t.enteredBy?", "+mbEsc(String(t.enteredBy).replace(/^M-Bot\//,"")):"")+")":"")+
+      ". Aynı şeyse tekrar girmeyin.";
+    w.style.display = "block";
+  }
+}
+async function mbSave(){
+  if(!mbSettings.who || !mbSettings.token){ alert("Önce Ayarlar → M-Bot bölümünden adınızı ve anahtarı girin."); return; }
+  const it = mbCur.it;
+  if(it.kind==="carb" && !mbCur.reason){ alert("Lütfen nedeni seçin: düşük için mi, atıştırma mı?"); return; }
+  const note = document.getElementById("mb-m-note").value.trim();
+  if(it.kind==="note" && !note){ alert("Not alanını doldurun."); return; }
+  const when = new Date(Date.now()-mbCur.minus*60000).toISOString();
+  const tr = {created_at: when, enteredBy: "M-Bot/"+mbSettings.who};
+  if(it.kind==="carb"){
+    tr.eventType = "Carb Correction";
+    tr.carbs = mbCarbs();
+    tr.notes = "[M-Bot] "+(it.perUnit? mbCur.count+" "+it.label : it.label)+" · "+(mbCur.reason==="low"?"düşük için":"atıştırma")+(note?" · "+note:"");
+  } else if(it.kind==="act"){
+    tr.eventType = "Exercise"; tr.duration = mbCur.dur;
+    tr.notes = "[M-Bot] "+it.label+(note?" · "+note:"");
+  } else {
+    tr.eventType = "Note"; tr.notes = "[M-Bot] "+note;
+  }
+  const btn = document.getElementById("mb-m-save");
+  btn.disabled = true; btn.textContent = "Kaydediliyor…";
+  try{
+    const r = await fetch(NS_URL+"/api/v1/treatments"+mbTokenQ("?"), {
+      method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify([tr])
+    });
+    if(!r.ok) throw new Error(r.status===401?"Anahtar geçersiz ya da yazma yetkisi yok":"HTTP "+r.status);
+    closeModal("mbModal");
+    mbLoad(true);
+  }catch(e){
+    alert("Kaydedilemedi: "+e.message);
+  }finally{
+    btn.disabled = false; btn.textContent = "Kaydet";
+  }
+}
+
+/* --- Raporlar (Claude her sabah ve haftada bir mbot-rapor.json dosyasını günceller) --- */
+let mbReports = null, mbRepTab = "gunluk";
+async function mbLoadReports(){
+  try{
+    const r = await fetch("mbot-rapor.json?v="+Date.now(), {cache:"no-store"});
+    mbReports = r.ok ? await r.json() : {};
+  }catch(e){ mbReports = {}; }
+  mbShowRep(mbRepTab);
+}
+function mbShowRep(tab){
+  mbRepTab = tab;
+  document.getElementById("mb-tab-g").classList.toggle("on", tab==="gunluk");
+  document.getElementById("mb-tab-h").classList.toggle("on", tab==="haftalik");
+  const el = document.getElementById("mb-rep-body");
+  const r = mbReports && mbReports[tab];
+  if(!r){ el.innerHTML = "<span class='mb-rep-date'>Henüz rapor yok. "+(tab==="gunluk"?"Günlük rapor her sabah":"Haftalık rapor her pazartesi sabahı")+" burada görünecek.</span>"; return; }
+  const list = a => (a&&a.length) ? "<ul>"+a.map(x=>"<li>"+mbEsc(x)+"</li>").join("")+"</ul>" : "";
+  el.innerHTML =
+    "<div class='mb-rep-date'>"+mbEsc(r.baslik||"")+(r.olusturma?" · hazırlandı: "+mbEsc(r.olusturma):"")+"</div>"+
+    (r.ozet?"<p style='margin:6px 0'>"+mbEsc(r.ozet)+"</p>":"")+
+    (r.maddeler&&r.maddeler.length?"<h5>Neler oldu</h5>"+list(r.maddeler):"")+
+    (r.oneriler&&r.oneriler.length?"<h5>💡 Öneriler</h5>"+r.oneriler.map(x=>"<div class='oneri'>"+mbEsc(x)+"</div>").join(""):"")+
+    "<p class='hint'>Öneriler bilgi amaçlıdır; ayar değişikliklerini diyabet ekibinizle birlikte değerlendirin.</p>";
+}
+
+/* --- Ayarlar --- */
+function mbFillSettings(){
+  document.getElementById("mb-s-who").value = mbSettings.who || "";
+  document.getElementById("mb-s-token").value = mbSettings.token || "";
+}
+function mbSaveSettings(){
+  mbSettings.who = document.getElementById("mb-s-who").value;
+  mbSettings.token = document.getElementById("mb-s-token").value.trim();
+  localStorage.setItem("mbot_v1", JSON.stringify(mbSettings));
+  document.getElementById("mb-s-result").textContent = "Kaydedildi.";
+  mbLoad(true);
+}
+async function mbTestToken(){
+  const out = document.getElementById("mb-s-result");
+  const tok = document.getElementById("mb-s-token").value.trim();
+  if(!tok){ out.textContent = "Önce anahtarı girin."; return; }
+  out.textContent = "Kontrol ediliyor…";
+  try{
+    const r = await fetch(NS_URL+"/api/v2/authorization/request/"+encodeURIComponent(tok), {cache:"no-store"});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    const j = await r.json();
+    const perms = JSON.stringify(j.permissionGroups||[]);
+    const canWrite = perms.includes("api:treatments:create") || perms.includes('"*"');
+    out.textContent = canWrite ? "✅ Anahtar geçerli, kayıt yazabilir." : "⚠️ Anahtar geçerli ama kayıt yazma yetkisi yok (careportal rolü gerekli).";
+  }catch(e){ out.textContent = "❌ Anahtar doğrulanamadı ("+e.message+")."; }
+}
+
+(function mbInit(){
+  const s = document.getElementById("settingsModal");
+  if(s) new MutationObserver(()=>{ if(s.classList.contains("open")) mbFillSettings(); }).observe(s,{attributes:true,attributeFilter:["class"]});
+  mbLoad(true);
+  mbLoadReports();
+  setInterval(()=>mbLoad(false), 60000);
+  document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) mbLoad(true); });
+})();
+
+/* =========================================================
+   OFFLINE (PWA) — ağ önce, önbellek yedek (güncellemelerin
+   telefonda takılı kalmaması için)
+   ========================================================= */
+if("serviceWorker" in navigator){
+  const swCode = `
+    const CACHE_NAME = 'metematik-v9';
+    self.addEventListener('install', e=>{
+      self.skipWaiting();
+      e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(['./'])));
+    });
+    self.addEventListener('activate', e=>{
+      e.waitUntil(
+        caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k))))
+      );
+      self.clients.claim();
+    });
+    self.addEventListener('fetch', e=>{
+      e.respondWith(
+        fetch(e.request).then(res=>{
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then(c=>c.put(e.request, copy));
+          return res;
+        }).catch(()=>caches.match(e.request))
+      );
+    });`;
+  const blob = new Blob([swCode], {type:'text/javascript'});
+  navigator.serviceWorker.register(URL.createObjectURL(blob));
+  navigator.serviceWorker.getRegistrations().then(regs=>{
+    regs.forEach(r=>r.update());
+  });
+}
+</script>
+</body>
+</html>
