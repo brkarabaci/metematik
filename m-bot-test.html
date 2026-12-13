@@ -1565,7 +1565,7 @@ async function mbQuickNote(){
   catch(e){ alert("Kaydedilemedi: "+e.message); }
 }
 
-/* --- Raporlar (Claude her sabah ve pazartesi mbot-rapor.json dosyasını günceller) --- */
+/* --- Raporlar (Claude her akşam ve pazar akşamı mbot-rapor.json dosyasını günceller) --- */
 let mbReports = null, mbRepTab = "gunluk";
 async function mbLoadReports(){
   try{ const r = await fetch("mbot-rapor.json?v="+Date.now(), {cache:"no-store"}); mbReports = r.ok ? await r.json() : {}; }
@@ -1578,7 +1578,7 @@ function mbShowRep(tab){
   document.getElementById("mb-tab-g").classList.toggle("on", tab==="gunluk");
   document.getElementById("mb-tab-h").classList.toggle("on", tab==="haftalik");
   const el = document.getElementById("mb-rep-body"), r = mbReports && mbReports[tab];
-  if(!r){ el.innerHTML = "<span class='mb-date'>Henüz rapor yok. "+(tab==="gunluk"?"Günlük rapor her sabah":"Haftalık rapor her pazartesi sabahı")+" burada görünecek.</span>"; return; }
+  if(!r){ el.innerHTML = "<span class='mb-date'>Henüz rapor yok. "+(tab==="gunluk"?"Günlük rapor her akşam 19:00 civarı":"Haftalık rapor her pazar akşamı 19:00 civarı")+" burada görünecek.</span>"; return; }
   const list = a => (a&&a.length) ? "<ul>"+a.map(x=>"<li>"+mbEsc(x)+"</li>").join("")+"</ul>" : "";
   el.innerHTML = "<div class='mb-date'>"+mbEsc(r.baslik||"")+(r.olusturma?" · "+mbEsc(r.olusturma):"")+"</div>"+
     (r.ozet?"<p style='margin:6px 0'>"+mbEsc(r.ozet)+"</p>":"")+
