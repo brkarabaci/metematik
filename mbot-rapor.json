@@ -1,18 +1,18 @@
 {
   "gunluk": {
-    "baslik": "Pazartesi 14.12.2026 · akşam raporu",
-    "olusturma": "14.12.2026 20:23",
-    "ozet": "Rapor 00:00–20:13 arasını kapsıyor (veri 20:20'de güncellendi; akşam otomatik çekim GitHub'da gecikti, Nightscout'ta kesinti yok). Bugün EV profiliyle (okul yok) %70–180 %84 (hedef %90'ın altında; <70 %4,5, >180 %11,5, >250 %0, ortalama 121). Gece (00–07) %87 hedefte, ortalama 89; 00:33–01:48 arası hafif düşük (en düşük 62). Gündüz düşük yok, yüksekler 232'yi geçmedi.",
+    "baslik": "Salı 15.12.2026 · akşam raporu",
+    "olusturma": "15.12.2026 18:50",
+    "ozet": "⚠️ Veri güncel değil (son: 14.12.2026 20:20; son sensör değeri 20:13). Bugünkü 18:15 otomatik veri çekimi GitHub'da çalışmadı, bu yüzden bugünün (Salı, OKUL günü) ve dün gecenin değerleri bu raporda yok. Aşağıdaki notlar son 8 günün verisine ve dün akşama dayanıyor.",
     "maddeler": [
-      "Gece düşüğü (00:33–01:48, en düşük 62): dün akşamki insülin istifinin devamı. 18:00–24:00 arasında 85 g'a karşılık toplam 15,9 Ü (6,85 Ü öğün + 1,25 ve 1,95 Ü ek bolus + 5,8 Ü SMB) verildi; şeker 21:33'te 293'ten 75 dk'da 74'e indi. Ek bolusların bolus hesaplayıcının sonradan önerdiği dozlar olduğunu yazdınız — hesaplayıcı SMB'lerle aynı yükselişi ikinci kez kapattığında istif olabiliyor. 00:40'taki 5 g meyve suyu yeterliydi (85'e çıktı).",
-      "Sabah: 07:00–07:45 arası hiçbir şey yenip içilmeden 106→141 yükseldi (cevabınız) → şafak etkisi ya da randevu heyecanı olası; SMB'ler düzeltti. Sonra 08:00–09:50 arası açken şeker 128'den 92'ye yavaşça indi; bu sırada döngü bazalı çoğunlukla kesti (bazal IOB ≈ −0,9). Tek gün; sabah bazalı için daha fazla aç sabah gerekiyor.",
-      "Kahvaltı (09:54, 70 g 'az kaşarlı tost', 9,95 Ü, bolus şeker 90'dayken): 40 dk sonra hızla yükseldi, 11:03'te 221, 12:00'de 157'ye döndü. Dünkü tostta da aynısı oldu (50. dakikada hızlı yükseliş, tepe 282). Yağın etkisi genelde 2–5 saat sonra yavaş başlar; bu kadar erken ve sonra geri dönen tepe daha çok bolusun yemekle aynı anda yapılmasına uyuyor (AAPS kuralı: hedefe dönen yüksek tepe → önce bolus zamanlaması).",
-      "Öğleden sonra: 12:22 15 g, 12:53 60 g, 15:03 40 g, 16:22 20 g, 17:06 10 g, 18:38 9 g meyve suyu, ~18:50 bolussuz 10 g çikolata ve 19:21 110 g akşam yemeği — gün boyu toplam yaklaşık 344 g karbonhidrat, sık aralıklı. Öğünler üst üste binince aktif insülin hiç sıfırlanmadı; bu yüzden bugün IC değerlendirmesi yapılamıyor. 18:59'daki hızlı yükseliş (83→160) sizin de dediğiniz gibi meyve suyu + çikolatanın toplamına uyuyor.",
-      "Bu akşam/gece dikkat: Akşam yemeğinde sucuk için 10 g ek karbonhidrat girildiği için AAPS daha fazla insülin verdi (öğün sonrası ~8,6 Ü aktif insülin) ve şeker 20:08'de 70'e indi. Sucuğun yağı/proteini gece 22:00–01:00 arası yükseltebilir, sonra son 2 gecedeki gibi 00–02 arası düşüş gelebilir. Yarın (Salı) okul var: sabah OKUL profiline geçmeyi unutmayın; OKUL öğle IC'si (12:00) profil kaydında artık 9 (13.12 akşamı 10'dan düşürülmüş). Çarşamba seçmeli spor var."
+      "Dün akşam (Pzt, EV profili): 19:21'de şeker 176 iken 110 g akşam yemeğine 8,1 Ü bolus yapıldı (öncesindeki küçük düzeltmelerle 30 dk'da ~10 Ü). Şeker 45 dakikada 176 → 70'e indi (20:08); o sırada AAPS'te hâlâ ~94 g emilmemiş karbonhidrat ve ~8 Ü aktif insülin vardı, AAPS ~52 g ek karbonhidrat gerektiğini hesaplıyordu. Veri 20:13'te (74, düz) kesildiği için sonrasını göremiyoruz.",
+      "Son 8 günün akşam yemeklerinde tekrar eden bir örüntü var: büyük/karışık akşam yemeklerinden 30–60 dk sonra erken düşüş (Sal 08: 70, Per 10: 65, Paz 13: 71, Pzt 14: 70), ardından bazı akşamlarda 1,5–2,5 saat sonra geç yükseliş (Sal 08: 270, Paz 13: 292). Bu, insülinin yiyecekten hızlı etki etmesine uyuyor (yağlı/proteinli, büyük öğün; özellikle öğün öncesi şeker 76–97 iken tam bolus). Alternatif: akşam IC'si (12) güçlü — ama geç yükselişler buna uymuyor, bu yüzden önce öğün tipi/zamanlama.",
+      "Dünkü cevaplarınız işlendi: sabah 07:00–07:45 yükselişi aç karnına (şafak etkisi ya da heyecan olası; tek gün); 13.12 akşamki ek bolusların hesaplayıcının sonradan önerdiği dozlar olduğu; 18:50 civarı düşüşte 10 g çikolata verildiği; 17:06'daki 10 g'ın düşük için olduğu. 18:38'de düşük şeridinde AAPS ~37 g önerirken 9 g meyve suyu verildi; sonraki 30 dk'daki yükselişe çikolata da eklenince toplam yeterli oldu.",
+      "Gece bazalı (22:00 dilimi) için izlediğimiz 2 'temiz akşam' koşulu henüz değerlendirilemedi: dün gece ve bu gecenin verisi gelince bakılacak.",
+      "Bu akşam/gece ve yarın: Yarın Çarşamba seçmeli spor (14:45–15:25) — sonraki gece 7–16 saat sonra gecikmiş düşük riski; haftalık rapordaki gibi yatarken ~22:00'dan 03:00–04:00'e kadar yüksek geçici hedef düşünülebilir. Sabah OKUL profilinin aktif olduğundan emin olun."
     ],
     "oneriler": [
-      "İzlemeye devam (gece bazalı): Gece bazalı düşürüldükten (12.12) sonraki 3 gecenin üçünde de 00–03 arası bazal IOB sürekli negatif (−1,0 / −1,0 / −1,3 Ü). Ama bu geceki düşüğün asıl nedeni akşam istifi, 12.12 gecesi ise şeker 130–153'tü — net değil. Önümüzdeki 2 gece akşam yemeği 'temiz' geçer (elle ek bolus/ek karbonhidrat yok) ve yine 00–03 bazal IOB ≤ −1 Ü, şeker < 90 olursa: EV ve OKUL profili 22:00 bazal 0,70 → 0,65 Ü/sa (düşüşten 1–2 saat önceki dilim; AAPS kuralı: IOB sürekli negatif → bazal fazla). İzleme: 00–04 en düşük değer ve 06:00 şekeri. Ekibinizle değerlendirin.",
-      "Beslenme/bolus zamanı: (1) Şeker 100'ün üstündeyken kahvaltı bolusunu yemekten 10–15 dk önce yapmayı deneyin (son 2 tost kahvaltısında 40–50. dakikada hızlı yükseliş; AID önerisi: öğün bolusu 10–20 dk önce). (2) Sucuk, kaşar gibi yağlı/proteinli yiyecekler için ek 'sahte' karbonhidrat girmek yerine bolus hesaplayıcıda 'Pizza' öğün tipi (%80 + 60 dk sonra 3 saate yayılan %35 yKarb) daha güvenli; yKarb insülini geç gelecek yükselişe göre zamanlar, erken düşük riskini azaltır. Ekibinizle değerlendirin."
+      "Değişiklik gerekmiyor (veri eksik); profil önerisi için bugünün ve son iki gecenin verisi gerekiyor.",
+      "Beslenme/bolus: Büyük ve yağlı/proteinli akşam yemeklerinde (sucuk, et, peynirli) sucuk için ayrıca 'sahte' karbonhidrat eklemek yerine AAPS bolus hesaplayıcısında 'Pizza' öğün tipini deneyin (%80 hemen + 60 dk sonra 3 saate yayılan %35 yKarb). Böylece ilk saatteki erken düşüş riski azalır, geç yükselişe insülin yine gelir. Öğün öncesi şeker < 100 ise bolusu önceden yapmayın, yemekle birlikte yapın. İzleme: akşam yemeğinden sonraki 1. saatteki en düşük ve 2–3. saatteki en yüksek değer. Ekibinizle değerlendirin."
     ]
   },
   "haftalik": {
@@ -53,6 +53,18 @@
         "Karbonhidrat verdik",
         "Yeniden düştü, birkaç kez karbonhidrat verdik",
         "Gece geç saatte yükseldi"
+      ]
+    },
+    {
+      "id": "2026-12-15-veri-yok",
+      "soru": "Bugün (Salı) veri rapora gelmedi. Gün içinde 70 altı ya da 250 üstü şeker oldu mu?",
+      "aciklama": "Otomatik veri çekimi çalışmadığı için bugünü göremiyoruz.",
+      "secenekler": [
+        "Hayır, gün iyi geçti",
+        "70 altı oldu",
+        "250 üstü oldu",
+        "İkisi de oldu",
+        "Set/sensör sorunu yaşadık"
       ]
     }
   ]
