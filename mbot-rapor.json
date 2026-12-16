@@ -1,18 +1,18 @@
 {
   "gunluk": {
-    "baslik": "Salı 15.12.2026 · akşam raporu",
-    "olusturma": "15.12.2026 19:23",
-    "ozet": "Bugün (00:00–19:13, OKUL profili) %70–180 %68 (hedef %90'ın altında), <70 %0,9, >180 %31, >250 %8,7 (14:08–15:43 arası ~1,5 saat), ortalama 161. Sabah iyi geçti (06–12 arası %96); günü bozan, okul gezisinde öğle sonrası AAPS'e girilmemiş karbonhidratlar. Gece ortalama 118, %83: gece yarısı 224'e kadar geç yükseliş, sabaha karşı 69–73'e kısa iniş.",
+    "baslik": "Çarşamba 16.12.2026 · akşam raporu",
+    "olusturma": "16.12.2026 18:55",
+    "ozet": "Bugün (00:00–18:21, OKUL profili) %70–180 %68 (aile hedefi %90'ın altında), <70 %2,2 (16:00–17:00 arası 67–69), >180 %30, >250 %18, ortalama 157. Gece zor geçti: %57, ortalama 181; 23:30–02:30 arası kayıtlı karbonhidrat olmadan 315'e çıkış (parmak 01:17'de 367), ardından 04:45'te 79'a iniş. Veri güncel (18:21).",
     "maddeler": [
-      "Öğle / okul gezisi: 12:11'de 60 g'a 6,45 Ü bolus (şeker 146). Şeker 30 dk'da 91'e indi; 90 civarında 70'in altına inmeden muz (15 g) + 1 kutu meyve suyu (18 g) verildi, öğlen ayrıca miktarı bilinmeyen meyve suyu içildi ve gezide bir dilim baklava yendi. Bunlar AAPS kayıtlarında görünmüyor (12:11'den sonraki ilk karbonhidrat girişi 17:03'teki 22 g; M-Bot notları AAPS'e geçmiyor) → 13:00'ten itibaren yükseliş, 14:33'te 347. En olası neden bu kayıtsız ~50–80 g; alternatif olarak gezi heyecanı/stres ve set/pod'un 3. günü katkı yapmış olabilir. Bu yüzden OKUL öğle IC'sini (12:00 → 9, geçen haftaki öneri uygulanmış görünüyor) bugünkü veriyle değerlendirmiyoruz.",
-      "Öğleden sonra: 14:27–15:03 arası elle 3,5 Ü bolus ve 15:13, 17:53, 18:24'te %130 profil geçişleri + SMB'ler. 346'dan 50 dk'da 190'a indi, sonra aktif insülin 4–6 Ü olmasına rağmen 2 saat 175–200'de kaldı; 17:03'te 22 g çikolata (hesaplayıcı aktif insülini düştüğü için yalnız 0,6 Ü verdi) ile 18:30'da 230. Düşmemesi kayıtsız karbonhidratların sürmesiyle de, pod'un 3. gününde emilimin zayıflamasıyla da uyumlu; akşam yemeği bolusundan sonra şeker iyi indiği için belirgin bir set arızası görünmüyor.",
-      "Kahvaltı (OKUL 06:00 IC 7,5, hedef 135): 07:11'de 27 g'a 2,55 Ü (şeker 85 hedefin altında olduğu için hesaplayıcı bolusu ~0,8 Ü kısmış). 2 saatte 182, sonra 11:30'a kadar 150–175 platosu. Önceki okul kahvaltılarında da 3–4 saat sonra öğün öncesinin belirgin üstünde kalma var (08.12: 130 → 255), ama 10.12 sabahı istif kaynaklı düşük de oldu; IC için 2–3 temiz okul kahvaltısı daha gerekiyor.",
-      "Gece (00–07): Dünkü sucuklu akşam yemeğinden ~4 saat sonra (23:20–00:30) kayıtlı karbonhidrat olmadan 116 → 224 (yağ/protein etkisiyle uyumlu; aile 'girilmemiş bir şey yok' dedi). 03:30'daki ~1,5 Ü SMB sonrası 04:50–05:40 arası 69–73. 12.12'deki bazal düşürmesinden sonraki 3 gecede en düşük 73 / 62 / 69, bazal IOB ortalama hâlâ −0,9 / −1,0 / −1,1 (döngü bazalı kesiyor) → bazal hâlâ biraz fazla olabilir; ancak düşüklerin ikisi gece SMB düzeltmelerinin ardından geldi. 2 gece daha izliyoruz.",
-      "Bu akşam/gece ve yarın için dikkat: 19:03'te aktif insülin ~12 Ü, emilmemiş karbonhidrat ~98 g, şeker 118 ve düşüyor — dün akşam aynı tabloda 20:30'da 61'e inmişti; 19:30–21:00 arasını yakından izleyin (gerekirse önce 5–10 g, 15 dk bekleyin). Akşam yemeği yağlı/proteinliyse 22:00–00:30 arası geç yükseliş ve ardından 03–05 arası iniş olabilir. Pod 13.12 09:48'de takıldı; 72 saati yarın ~09:48'de, yani okul saatinde doluyor → bu akşam ya da sabah okuldan önce değiştirmeyi planlayın. Yarın Çarşamba seçmeli spor (14:45–15:25): öncesinde aktivite geçici hedefi, yarın gece (7–16 saat sonra) gecikmiş düşük riski."
+      "Gece yükselişi (23:00–02:30, en yüksek sensör 315 / parmak 367): Dün akşamki sensör arızası, 20:15'te gerçek düşük (parmak 53) ve yeni sensörün ilk gecesiydi. Düşük sırasında döngü bazalı 2–3 saat kesti (bazal IOB −1,3), üstüne 18:53'teki 100 g akşam yemeği ve düşük tedavisi geldi → geri tepme yükselişi en olası açıklama (aile 'bir şey yemedi' dedi, veri bununla uyumlu). Ancak asıl dikkat çeken: 23:54'te girilen 69 dk'lık 140 'Aktivite' geçici hedefi boyunca hiç SMB yok; AAPS yalnız 1,5 Ü/sa maks. bazal verebildi. AAPS belgesine göre 'Yüksek geçici hedefte SMB'yi etkinleştir' kapalıyken 100 üstü geçici hedef SMB'yi kapatır — 'SMB her zaman açık' olsa bile. Hedef 01:03'te bitince SMB'ler + 01:13'te elle 2 Ü başladı, aktif insülin 02:30'da 5,7 Ü oldu ve şeker 2 saatte 315 → 79'a indi (istif; AAPS 03:00'te 90 g karbonhidrat istedi).",
+      "Aynı örüntü son günlerde tekrarlıyor: 140 aktivite hedefinin açık olduğu saatlerde 09.12 (98 → 292), 10.12 (75 → 301), 15.12 gezi (347) ve dün gece (116 → 315) yükseliş; hedef bitip SMB'ler başlayınca hızlı iniş. Bugün ise spor öncesi geçici hedef girilmedi: 14:30–15:00 arası 270'lerde SMB'ler aktif insülini 5,7 Ü'ye çıkardı, spordan sonra 15:00–16:00 arası 272 → 68 (çift ok aşağı). Yani hedefsiz gün → spor sonrası düşük, uzun hedefli günler → ders sırasında yüksek.",
+      "Kahvaltı (OKUL 06:00 IC 7,5, hedef 135): 07:39'da 45 g'a 6,6 Ü (şeker 144). Tepe 08:00'de 168, 3 saat sonra 86–94 — bugün IC iyi, hatta hafif güçlü çalıştı; 08:00–11:00 arası döngü bazalı tamamen kesti (bazal IOB −1,3). 10:50'deki 20 g (AAPS ~18 g istiyordu, bolussuz) ve kesilmiş bazalla 11:00–12:15 arası 94 → 288. Öğle (12:58, 53 g): aktif insülin ~5 Ü olduğu için hesaplayıcı yalnız 1,3 Ü verdi; spor ve SMB karışımı nedeniyle öğle IC'si bugün değerlendirilemiyor.",
+      "Pod ve sensör: Pod 13.12 09:48'de takılmıştı, bugün 17:03'te (~79. saatte) değişti. 15.12 öğleden sonra ve bugünkü uzun yükseklerin pod'un 3.–4. gününe denk gelmesi emilimin zayıflamasıyla da uyumlu olabilir; yeni pod'la bu akşam/yarın düzeltmelere yanıtın daha hızlı olup olmadığına bakalım. Yeni sensör ilk gününde parmaktan 20 düşük okudu (06:53 parmak 115 / sensör 94) — ilk gün sapması, kalibrasyon gerekmez. 15:43'te verilen süt + meyve suyu (15 g) AAPS kayıtlarında görünmüyor.",
+      "Bu gece dikkat: Bugün çarşamba seçmeli spor (14:45–15:25) → 22:00–07:30 arası gecikmiş düşük riski (egzersizden 7–16 saat sonra); yeni pod ilk gece daha etkin emilim sağlayabilir. Gece bazalı (her iki profil 00–06, 0,65): 12.12 değişikliğinden sonraki 4 gecenin (12–15.12) hepsinde bazal IOB ortalama −0,9 / −1,1 (döngü bazalı sürekli kesiyor), en düşükler 85 / 73 / 62 / 69. Dün gece (sensör arızası + geri tepme) bu değerlendirmeye alınmadı. Yarın perşembe beden dersi (13:50–15:25)."
     ],
     "oneriler": [
-      "Profil değişikliği gerekmiyor: bugünkü yüksekliğin ana nedeni kayıtsız karbonhidratlar. Gece bazalı (00:00–06:00, 0,65) ve OKUL kahvaltı IC'si (06:00, 7,5) izlemede; 2–3 benzer gün daha gelirse küçük bir adım konuşacağız. Ekibinizle değerlendirin.",
-      "Uygulama: (1) Düşük şeridinden verilen her karbonhidratı AAPS'e de girin; girilmeyen 30–50 g, AAPS'in 2–3 saat sonraki yükselişi geç fark etmesine yol açıyor. (2) Şeker 70'in üstündeyken ve aktif insülin yüksekken düşüşü durdurmak için önce yarım kutu (9 g) ile başlayıp 15 dk bekleyin (AID önerisi 5–10 g); muz + tam kutu birlikte 33 g, bugünkü yükselişin başlangıcı oldu. (3) Yükseklikte %130 profil geçişleri ve elle bolus yerine set/pod'u kontrol edip SMB'lere 1–2 saat süre tanıyın; bugün 15:00'ten sonra aktif insülin 6–7 Ü'ye çıktı (istif riski). Ekibinizle değerlendirin."
+      "Geçici hedef kullanımı (ayar değil, uygulama): Aktivite hedefini (140) yalnız gerçek aktivite için ve kısa tutun — örn. beden dersinde 13:00–13:20 civarı başlatıp ders bitince (15:25) kapatın; 150 dakikalık hedefi öğle yemeğiyle (12:15–12:55) üst üste bindirmeyin, çünkü bu süre boyunca SMB çalışmıyor ve öğle yükselişi derste kovalanamıyor. Öğle bolusu dersten <3 saat önceyse AID önerisi öğün bolusunu %25–50 azaltmak (ekiple oranı belirleyin). Düşükten sonra tekrar düşmesin diye 'Hipo' hedefi (160) 30–60 dk yeterli; gece uzun 'Aktivite' hedefi SMB'yi kapattığı için yükselişe yol açabilir. Ekibinizle değerlendirin.",
+      "Gece bazalı (EV ve OKUL, 03:00–06:00 dilimi 0,65 → 0,60 Ü/sa): 12–15.12 arasındaki 4 gecede bazal IOB sürekli negatif (AAPS kuralı: döngü açıkken sürekli negatif IOB → bazal fazla) ve 2 gecede 62–69'a inişler var; 02–05 arası düşüklerin öncesindeki dilim 03:00. Değişiklik düşük riskini azaltır; izlenecek: sonraki 3 gecede 00–07 bazal IOB ve 05–07 sabah şekeri (açlık 70–144 hedefi). Sabah yükselirse geri alınır. Bu akşam spor sonrası gece olduğu için verisi ayrıca değerlendirilecek. Ekibinizle değerlendirin."
     ]
   },
   "haftalik": {
@@ -34,27 +34,36 @@
   },
   "sorular": [
     {
-      "id": "2026-12-15-gezi-ogle",
-      "soru": "Gezide 12:11'deki öğle yemeğinin (60 g girildi) ne kadarı yendi?",
-      "aciklama": "Bolustan 30 dk sonra şeker 146'dan 91'e indi; yemeğin geç ya da az yenmesi bunu açıklayabilir.",
+      "id": "2026-12-16-gece-aktivite",
+      "soru": "Dün gece 23:54'te 69 dakikalık 'Aktivite' geçici hedefi (140) neden girildi?",
+      "aciklama": "Bu hedef açıkken AAPS hiç SMB vermedi ve şeker 116'dan 315'e çıktı.",
       "secenekler": [
-        "Tamamı, bolusla birlikte",
-        "Tamamı ama bolustan geç",
-        "Yarısı kadar",
-        "Çok az",
+        "Düşükten sonra tekrar düşmesin diye",
+        "Yanlışlıkla girildi",
+        "Gece hareket/aktivite vardı",
+        "Hatırlamıyorum"
+      ]
+    },
+    {
+      "id": "2026-12-16-1050-ara-ogun",
+      "soru": "10:50'de girilen 20 g neydi, tamamı bu kadar mıydı?",
+      "aciklama": "Sonraki 1,5 saatte şeker 94'ten 288'e çıktı; 20 g ve kesilmiş bazal bunun büyük kısmını açıklayabilir.",
+      "secenekler": [
+        "AAPS'in karbonhidrat isteği üzerine verilen atıştırma (~20 g)",
+        "Okul atıştırması, 20 g'dan fazla olabilir",
+        "Ayrıca kayda geçmemiş bir şey yendi",
         "Bilmiyorum"
       ]
     },
     {
-      "id": "2026-12-14-gece-atistirma",
-      "soru": "Dün 21:12'de girilen 27 g atıştırma neydi?",
-      "aciklama": "Gece yarısındaki 224'e çıkışta akşam yemeğinin mi, bu atıştırmanın mı payı olduğunu ayırmak için.",
+      "id": "2026-12-16-secmeli-spor",
+      "soru": "Bugünkü seçmeli sporda (14:45–15:25) ne yapıldı?",
+      "aciklama": "Spordan sonraki 1 saatte şeker 272'den 68'e indi; etkinliğin türü gece ve perşembe planı için önemli.",
       "secenekler": [
-        "Meyve / meyve suyu",
-        "Ekmek, tost veya simit",
-        "Tatlı / çikolata / bisküvi",
-        "Süt, yoğurt veya peynirli",
-        "Diğer"
+        "Koşu / top oyunu (yoğun)",
+        "Hafif oyun / yürüyüş",
+        "Derse katılmadı",
+        "Bilmiyorum"
       ]
     }
   ]
