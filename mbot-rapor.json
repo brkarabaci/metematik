@@ -1,72 +1,73 @@
 {
-  "gunluk": {
-    "baslik": "Cumartesi 19.12.2026 · akşam raporu",
-    "olusturma": "19.12.2026 18:52",
-    "ozet": "Bugün (00:00–18:21) %70–180 %81 (aile hedefi %90'ın altında ama son 5 günün en iyisi; dün %73), <70 %3,2, <54 %1,4 (hedef <%1), >180 %16, >250 %1, ortalama 138. Gece OKUL profiliyle çok iyi geçti (%100 hedefte, 108–155, ortalama 126); 09:51'de EV profiline geçildi. Gündüz iki düşük yine öğün bolusundan 30–40 dk sonra geldi. Veri güncel (18:22).",
-    "maddeler": [
-      "Düşükler: Kahvaltı 09:52 (52 g, 7,7 Ü, şeker 141) → 10:26'da 55; öğle 13:42 (60 g, 6,95 Ü, şeker 156 ve yükseliyor) → 14:21'de 37 (14:01–14:21 arası 20 dk'da 119 düşüş). Parmak ölçümleri sensörle örtüşüyor (14:19 parmak 47 / sensör 46, 14:39 parmak 83 / sensör 82) → düşükler gerçek, sensör gecikmesi ya da sapması değil. Aile 'bolus fazla gelmiş, KH oranlarını değiştireceğiz' dedi; bu, ilk hipotez olarak anlaşılır, ama veri karışık bir tablo gösteriyor: aynı öğünlerden 2–3 saat sonra 207 (11:51) ve 254 (16:41) tepeleri geldi ve 4 saat sonra şeker öğün öncesine (141 ve 156) geri döndü — üstelik düşükler için ek karbonhidrat verilmişken. Yani toplam doz değil, insülinin karbonhidrattan çok daha hızlı etki etmesi sorun gibi görünüyor.",
-      "Örüntü yeni: Son 8 günde 2 Ü üstü öğün boluslarına baktım. 12–16 Aralık'ta bolustan sonraki 10 dk'lık en hızlı düşüş çoğunlukla 0–28 mg/dl, en düşük değer genelde 80 üstüydü. 17 Aralık akşamından beri 6 büyük öğünün 5'inde düşüş 38–79 mg/dl/10 dk'ya çıktı ve 30–40 dk içinde 35–63'e inildi. Başlangıç 16.12 17:03'te takılan podla örtüşüyor (sensör 15.12 akşamı değişti; parmaklar bugün sensörle uyumlu). Olası nedenler: (1) pod yerinden emilimin hızlı olması (ör. kas dokusuna yakın yer, ince bölge), (2) bolus ile yemeğe başlama arasındaki süre (dün '10–20 dk sonra başladı' cevabı), (3) öğünün bir kısmının yenmemesi ya da yavaş emilen/yağlı öğün, (4) profil güncellemesi (16.12; OKUL öğle IC 10 → 9) — ama bugünkü EV kahvaltı (7) ve öğle (9) IC'leri değişmemişti, bu yüzden tek başına açıklamıyor. Bu pod bugün 17:03'te 72 saati doldurdu; yeni pod sonrası örüntünün sürüp sürmediği nedeni ayırmaya yardım edecek.",
-      "Düşük tedavisi (14:15–15:07): 1 kutu meyve suyu (18 g) + 1 portakal + 10 g + 2 napoliten (8 g) + 1 kutu meyve suyu (18 g) ≈ 55–65 g; AAPS 14:11'de ~65 g istiyordu (aktif insülin ~7 Ü). Bu kadar insülin varken miktar makul, 15 dk arayla ölçülmesi de doğru. Ardından 15:21–16:41 arası 121 → 254 yükseliş, öğün + tedavi karbonhidratının insülin azaldıktan sonra emilmesiyle uyumlu; döngü SMB ile ~4 Ü verip 17:31'de 160'a indirdi. 10:21'deki düşükte verilen meyve suyu/şekerin miktarı kayıtta yok; gramıyla AAPS'e girilmesi döngünün doğru hesaplaması için önemli.",
-      "Bazal pencereleri: Gece 00–06 temizdi (COB 0); bazal IOB bütün gece negatif (−0,3 / −1,0), döngü 03:30–04:00 ve 05:25–05:55 yükselişlerinde toplam 3,6 Ü SMB verdi; düşük yok → gece bazalı (03:00 0,60) uygun görünüyor. Sabah 06:00–07:10 arası SMB'lerden sonra 143 → 75'e iniş (AAPS ~18 g istedi), ardından karbonhidrat kaydı olmadan 07:20–08:00 79 → 148 ve 09:00–09:50 98 → 141 yükseliş oldu (soru aşağıda). Gündüz COB'suz temiz pencere bugün olmadı. Not: profile.json'da 03:00 bazalı 0,60 ve OKUL öğle IC'si 9 (bilgi tabanında 0,65 ve 10) — güncel değerler kullanıldı.",
-      "BU AKŞAM/GECE DİKKAT: 18:21'de şeker 204 ve yükseliyor (17:31'de 160), karbonhidrat kaydı yok, aktif insülin 2,2 Ü. Pod 16.12 17:03'te takıldı, 72 saati doldu (Dash ek süresi en fazla 8 saat); yatmadan önce pod değişimi ve AAPS'e 'Site Change' kaydı önemli. Pod sonu/emilim sorunu ya da kayda geçmemiş bir yiyecek bu akşamki yükselişi açıklayabilir; uzun süre 250 üstü kalırsa pod yerini kontrol edin. Bugün beden dersi/spor yoktu, gecikmiş egzersiz düşüğü riski düşük. Akşam yemeğinde öğün sonrası hızlı düşüş örüntüsüne karşı yakından izleyin."
-    ],
-    "oneriler": [
-      "IC'yi şimdi değiştirmeyin (önce zamanlama ve pod): Bugünkü iki öğünde hem erken düşük hem geç yüksek var; IC sayısını büyütmek (ör. EV kahvaltı 7 → 8) erken düşüğü azaltabilir ama 2–4 saat sonraki 207–299 tepelerini büyütür. Önerilen deneme (ayar değil, uygulama): yeni pod takıldıktan sonraki 3 büyük öğünde (≥ 45 g) bolusu yemeğe başlarken yapın (önceden bolus yok), şeker düşüyorsa ya da aktif insülin ~1 Ü ve üstündeyse ilk lokmalardan sonra yapın; öğünün tamamının yeneceğinden emin olun. Örüntü yeni podda da sürerse, bir sonraki adım ekiple AAPS bolus hesaplayıcısında 'Pizza' öğün tipini (%80 hemen + 60 dk sonra 3 saate yayılan %35 yKarb) bu öğünlerde denemek olabilir: ilk insülini azaltır, geç yükselişi SMB'ye bırakır. Dayanak: ATTD 2022 AID önerileri (erken düşükte önceden bolus yapılmaz), AAPS IC kuralı (IOB sıfırlanınca şeker öğün öncesine dönüyorsa IC uygun). İzleme: bolustan sonraki ilk 60 dk'nın en düşüğü ve 4 saat sonraki şeker; pod yerini kaydedin. Ekibinizle değerlendirin.",
-      "Bazal/ISF/hedef: Değişiklik gerekmiyor. Gece 4. gün üst üste düşüksüz ve %96–100 hedefte; EV profilinde gündüz temiz pencere bugün yok, öğle ve akşam IC'si için en az 3 temiz gün daha gerekiyor. Ekibinizle değerlendirin."
-    ]
-  },
-  "haftalik": {
-    "baslik": "Hafta 07–13.12.2026 · haftalık rapor",
-    "olusturma": "13.12.2026 18:54",
-    "ozet": "Bu hafta (Pzt 07 – Paz 13, 15:38'e kadar): %70–180 %75,7 · <70 %4,2 · <54 %0 · >180 %20,1 · >250 %7,0 · ortalama 142. ISPAD hedeflerine göre: %70–180 >%70 ✔ (aile hedefi %90 değil), <70 sınırda üstü (hedef <%4), >180 ✔ (<%25), >250 ✘ (<%5). Önceki hafta için yalnız 2 gün veri var (05–06.12: %81, <70 %1,5, ortalama 139) — kıyas sınırlı. OKUL günleri (Pzt–Per) %70,5, ortalama 151, >250 %10; EV günleri (Cum–Paz; Cuma EV profiliyle geçti) %83,5, ortalama 130, <70 %4,8. En iyi günler Cmt 12 (%93) ve Paz 06 (%91).",
-    "maddeler": [
-      "GECE BAZALI (her iki profil 00–07): 8 gecenin hepsinde bazal IOB sürekli negatif (≈ -0,7 / -1,7). 09, 10 ve 11.12 gecelerinde 02–05 arası düşükler vardı (en düşük 54) → 12.12'de 03:00 bazalı 0,90 → 0,65, 00:00 0,75 → 0,65, 22:00 0,85 → 0,70 düşürüldü; sonraki 2 gece düşüksüz (ort. 131 ve 100). Değişiklik doğru yönde, ama ek değişiklik için 1–2 gece daha veri gerekiyor.",
-      "GÜNDÜZ BAZALI: Gün içinde 8 saatlik 'temiz' (öğünsüz, COB=0) pencere neredeyse hiç oluşmadı; SMB'ler çok aktif olduğu için bazal IOB gündüz de negatif. Gündüz bazalı için veri yetersiz — bir hafta sonu öğle arası (11–16) tek öğün atlanarak temiz pencere sağlanabilirse değerlendirilebilir.",
-      "IC — OKUL: Kahvaltı (07:05, IC 7,5) Pzt iyi; Salı ve Çarşamba 3–4 saat sonra (10:30–11:00) 260 ve 330'a geç yükseliş — okul içinde bir atıştırma ya da yağlı/proteinli kahvaltı olabilir, soru aşağıda. Öğle (12:10–12:50, IC 10): 4 okul gününün 4'ünde tepe 267–301 (2,5–3,5 saat sonra) ve 3–4 saat sonra hâlâ 190–270 → geç ve kalıcı yüksek = IC zayıf. 15–18 arası okul günlerinde %47 hedefte, ortalama 182. Karıştırıcılar: öğle öncesi şeker zaten 144–216; Çarşamba 60 g'a yalnız 2 Ü; Perşembe 12:50'den ~18:00'e uzanan 140 hedefi.",
-      "IC — EV: Kahvaltı (IC 7) Cumartesi iyi (+3 saatte 75 → hafif güçlü), bugün tost sonrası yüksek+düşük; öğle (IC 9) tepeler 217–259 ama 3–4 saatte hedefe dönüyor → önce zamanlama; akşam (IC 12) öğünleri genelde iyi, ama 18–21 arası %11 düşük (çoğu elle ek bolus sonrası). ISF: Dinamik ISF gündüz 27–45, gece 50–85 hesaplıyor; tek başına düzeltme dönemi az, ISF için veri yetersiz. HEDEFLER: OKUL 06–16 hedef 135 iken okul saatlerinde düşük az (09–12 %4,9, 12–15 %0) ama ortalama 165–168 yüksek; önce öğle IC'si düzeltilmeli, hedef sonra.",
-      "DÜŞÜK ÖRÜNTÜSÜ VE AKTİVİTE: Gündüz düşüklerinin çoğu yükseklik sırasında verilen elle ek boluslardan 1–2 saat sonra (Cum 13:08 ve 18:03 [55], Paz 13:58) → insülin istifi. Bu hafta hesaplayıcı dışı ~46 elle bolus (~56 Ü) ve Salı–Çarşamba 7 kez elle %130 profil geçişi yapıldı; Dinamik ISF ile birlikte bu geçişler döngüyü fazla agresifleştirir. Çarşamba (spor) ve Perşembe (beden) sonrası gecelerde 04:43 (54) ve 01:58 (60) düşükleri oldu — gecikmiş egzersiz düşüğüyle uyumlu (o dönemde gece bazalı da yüksekti). M-Bot kayıtları yeni başladı (bugün): düşük için verilen toplam AAPS önerisine yakındı; parmak–sensör farkı gecikmeydi; set/sensör kaynaklı sorun görülmedi (set 07, 10, 13.12'de değişti; sensör 08.12)."
-    ],
-    "oneriler": [
-      "OKUL profili 12:00–15:00 IC 10 → 9 (EV öğle değeriyle aynı, ~%10 güçlenme). Gerekçe: 4/4 okul gününde öğleden 3–4 saat sonra şeker hâlâ 190–270 (AAPS kuralı: IOB sıfırlandığında öğün öncesinden yüksek → IC zayıf). Perşembe beden dersi (13:50) ve Çarşamba sporunda öğle bolusunu aktiviteye göre azaltmaya (%25–75) ve geçici hedefe devam edin. İzleme: 13–16 arası düşükler, özellikle Çarşamba/Perşembe; 1 hafta sonra 15–18 ortalaması. Ekibinizle değerlendirin.",
-      "Çarşamba ve Perşembe geceleri (spor/beden günleri) yatarken ~22:00'dan 03:00–04:00'e kadar yüksek geçici hedef (ör. 130–140) kullanın. Gerekçe: egzersizden 7–16 saat sonra duyarlılık artar; bu hafta iki gecede de düşük oldu (Gallen: yatıştan ~04:00'e kadar bazalda ~%20 azaltma karşılığı). Düşük riskini azaltan, geri alınabilir bir adım. İzleme: o gecelerin 01–05 arası en düşük değeri. Ekibinizle değerlendirin.",
-      "Elle %130 profil geçişlerini ve yükseklik sırasında SMB'nin üstüne elle düzeltme boluslarını bırakmayı deneyin; yükseklik 2–3 saatten uzun sürerse önce set/kanülü kontrol edin, örüntü sürerse ilgili saat diliminin profil değerini (yukarıdaki gibi tek adımda) düzeltelim. Gerekçe: bu haftaki gündüz düşüklerinin çoğu elle ek bolus sonrası (insülin istifi); AAPS belgeleri uzun süre %100 dışı profil yerine güncel profil önerir. Ekibinizle değerlendirin."
-    ]
-  },
-  "sorular": [
-    {
-      "id": "2026-12-19-pod-yeri",
-      "soru": "16 Aralık'ta takılan pod nereye takılmıştı?",
-      "aciklama": "Bu poddan beri öğün boluslarından sonra şeker çok hızlı düşüyor; yer emilim hızını etkileyebilir.",
-      "secenekler": [
-        "Üst kol",
-        "Karın",
-        "Bacak/uyluk",
-        "Bel/kalça üstü",
-        "Hatırlamıyorum"
-      ]
-    },
-    {
-      "id": "2026-12-19-ogle-bolus",
-      "soru": "13:42 öğle bolusundan sonra yemeğe ne zaman başladı, ne yedi?",
-      "aciklama": "Bolustan 20–40 dk sonra şeker 156'dan 37'ye indi, 3 saat sonra 254'e çıktı.",
-      "secenekler": [
-        "Bolusla hemen başladı, hepsini yedi",
-        "10–20 dk sonra başladı",
-        "Yemeğin bir kısmını yemedi",
-        "Yağlı/proteinli öğündü (et, peynir, hamur işi)",
-        "60 g fazla tahmin edilmiş olabilir"
-      ]
-    },
-    {
-      "id": "2026-12-19-sabah-yukselis",
-      "soru": "Bu sabah 07:20–08:00 (79 → 148) ve 09:00–09:50 (98 → 141) kayıtta karbonhidrat yokken şeker yükseldi. Bir şey verildi/yendi mi?",
-      "aciklama": "06:50 civarı şeker 76'ya inmişti ve AAPS ~18 g istiyordu.",
-      "secenekler": [
-        "Düşmesin diye bir şey verildi, girilmedi",
-        "Uyanınca bir şey yedi/içti",
-        "Hiçbir şey yemedi",
-        "Bilmiyorum"
-      ]
-    }
+ "gunluk": {
+  "baslik": "Pazar 20.12.2026 · akşam raporu",
+  "olusturma": "20.12.2026 18:55",
+  "ozet": "Bugün (00:00–18:21) %70–180 %78 (aile hedefi %90'ın altında; dün tüm gün %70), <70 %2,7, <54 %0, >180 %19, >250 %6, ortalama 146. EV profili; gece %92 hedefte, düşüksüz (119–199, ortalama 143), 00:12'de pod değişti. Gündüzü iki olay belirledi: kahvaltıdan sonraki 282 tepesi ve ardından 12:30 (64) ile 15:00'teki (68) iki hafif düşük. Veri güncel (18:21).",
+  "maddeler": [
+   "Kahvaltı yüksekliği (10:10–11:30, en yüksek 282): 09:30'da 42 g için 4,4 Ü yapıldı. Dün 18:52'de EV IC'leri 12/7/9/12'den 15/10/12/15'e çevrilmişti, bugün 11:31'de geri alındı. Kahvaltı bu yüzden IC 10 ile hesaplandı; IC 7 ile yaklaşık 6 Ü olurdu. Ayrıca 09:56–10:41 arasında AAPS, KŞ kaynağında çift değer gördüğü için kendini LGS moduna aldı (BgQualityCheck). Bu 45 dk'da SMB ve yüksek geçici bazal yapamadı. Şeker 10:06–10:36 arasında 114'ten 275'e çıktı. 30 dk'da 161'lik bu artış 42 g için çok hızlı; hızlı emilen bir yiyecek ya da 42 g'dan fazlası yenmiş olabilir (soru aşağıda). Telefonda Dexcom değerini birden fazla uygulama gönderiyorsa bunu kontrol etmek iyi olur.",
+   "12:21–12:41 düşüğü (en düşük 64): 10:18 ve 10:38'deki elle 1,15 + 1 Ü ile ara SMB'ler, kahvaltı bolusunun üstüne bindi. Toplam ~6,6 Ü yapıldı, 42 g için IC 7 ile hesaplanan doz ~6 Ü'ydü. 3 saat sonra gelen düşük bu yüzden insülin istifiyle uyumlu. Meyve suyu (18 g) iyi bir seçimdi; AAPS ~35 g öneriyordu, girilen 12 g. Sonra 12:46–13:46 arasında 77'den 259'a çıkış oldu. AAPS 13:16'da COB'yi 0 gördü ve bu yükselişi kayda geçmemiş öğün gibi kovaladı: 12:51–14:01 arası 13 × 0,3 = 3,9 Ü SMB verdi. Şeker 15:01'de 68'e indi. Olasılıklar: (1) tedavi karbonhidratının bir kısmı AAPS'e girilmedi, (2) öğlen kayda geçmemiş bir şey yendi, (3) Dinamik ISF yüksek şekerde çok güçlü hesaplıyor (250'de ~31, profil 65). Bunlardan biri ya da birkaçı geçerli olabilir.",
+   "İyi işaret: 15:07'deki 113 g / 8 Ü öğünde (öncesi 74, aktif insülin 2,4 Ü) düşük olmadı; 16:46'da en düşük 85'e indi. Kahvaltıda da bolustan sonraki ilk 30 dk'da yalnız 131'den 111'e iniş vardı. Dün ailenin cevabına göre önceki pod üst koldaydı. O podla 17–19 Aralık'ta bolustan 30–40 dk sonra gelen hızlı düşüşler (38–79 mg/dl/10 dk), yeni podla ilk iki öğünde görülmedi. Bu, pod yeri ve emilim hipotezini destekliyor; karar için 3+ öğün daha gerekiyor.",
+   "Gece ve bazal: Pod 00:12'de değişti. O sırada şeker 199, aktif insülin 4,3 Ü'ydü. Döngü 00:30–01:15 arası bazalı kesti. Sonra 01:00–02:15 arasında karbonhidrat yokken 125'ten 184'e yükseldi. Bu, dünkü 75 g akşam yemeğinin zayıf IC (15) ile kısmen karşılanmasıyla ve geç emilimle uyumlu. 03:00–07:00 sakin geçti (151 → 120), bazal IOB ortalaması −0,6, gece SMB'si toplam 4,3 Ü, düşük yok. 06:45–07:15 arasında yemek yokken 121'den 145'e çıkış oldu. Bu hafta 5. sabah; dawn fenomeniyle uyumlu, SMB 08:30'a kadar 103'e indirdi. Gece bazalı (00:00 0,65, 03:00 0,60) uygun görünüyor.",
+   "BU AKŞAM/GECE DİKKAT: 18:21'de şeker 184 ve yükseliyor; COB ~22 g, aktif insülin ~4 Ü. Büyük ve geç bir öğle yemeği (15:07) vardı. Akşam yemeğinde bolusu yemeğe başlarken yapın, şeker düşüyorsa ilk lokmalardan sonra. Bu hafta 4 akşamın 3'ünde bolustan 20–70 dk sonra düşük oldu. Bugün spor/beden dersi yoktu, gecikmiş egzersiz düşüğü riski düşük. Yarın okul günü: sabah OKUL profiline geçmeyi unutmayın."
+  ],
+  "oneriler": [
+   "Profil: değişiklik gerekmiyor. IC'lerin bugün 12/7/9/12'ye geri alınması veriyle uyumlu: IC 15/10/12/15 ile dünkü akşam yemeğinde tepe 287 oldu ve 4 saat sonra hâlâ 217'ydi; bu sabah tepe 282 oldu. Erken düşükler toplam doz fazlalığından çok, zamanlama ve emilim kaynaklı görünüyor (haftalık rapora bakın). Bir oranı tek gün ya da tek öğün sonucuna göre değiştirmeyin; en az 3 benzer öğün gerekir (AAPS: her seferde tek ayar, küçük adım; IC ±%10). Ekibinizle değerlendirin.",
+   "Düşük tedavisi (uygulama önerisi): Verilen her karbonhidratı gramıyla ve verildiği anda AAPS'e girin (bugün 18 g meyve suyu verildi, 12 g girildi). Tedaviden sonraki 30–45 dk'da yükselişe elle bolus yapmayın, döngüye bırakın. AAPS karbonhidratı bilmezse yükselişi kayda geçmemiş öğün sanıp SMB ile kovalıyor; bugün bu yüzden 15:01'de ikinci düşük geldi. Dayanak: ATTD 2022 AID önerileri (5–10 g ile başla, 15 dk bekle), AAPS UAM/SMB işleyişi. Ekibinizle değerlendirin."
   ]
+ },
+ "haftalik": {
+  "baslik": "Hafta 14–20.12.2026 · haftalık rapor",
+  "olusturma": "20.12.2026 18:55",
+  "ozet": "Bu hafta (Pzt 14 – Paz 20, 18:21'e kadar): %70–180 %73,0 · <70 %2,8 · <54 %0,3 · >180 %24,2 · >250 %7,3 · ortalama 149. Hesaba 15.12 19:00–22:30 arasındaki sensör arızası/ısınma değerleri katılmadı; dahil edilince %72,4 ve <54 %0,8 oluyor. Geçen haftaya göre (07–13.12: %75,7 · <70 %4,2 · <54 %0 · >180 %20,1 · >250 %7,0 · ort. 142) hedefte kalma 2,7 puan düştü. Düşükler azaldı ama 54 altı ataklar ilk kez görüldü. ISPAD hedeflerine göre: %70–180 >%70 ✔ (aile hedefi %90 ✘), <70 <%4 ✔, <54 <%1 ✔, >180 <%25 sınırda ✔, >250 <%5 ✘. OKUL günleri (Pzt–Cum) %72,6, <70 %3,0, ortalama 149; EV günleri (Cmt–Paz) %73,9, <70 %2,4, ortalama 149. En iyi gün Pzt 14 (%84); geceler 4 gün üst üste düşüksüz.",
+  "maddeler": [
+   "GECE BAZALI (00:00–07:00, iki profil aynı: 00:00 0,65 · 03:00 0,60 Ü/sa): 16.12 akşamki bazal değişikliğinden sonraki 4 gece %92–100 hedefte, ortalama 116–143, tek düşük 17.12 02:36'da 69 (hiçbir şey verilmedi). 03–06 dilimi OKUL günlerinde %98 hedefte (ort. 108), EV'de %100 (ort. 126). Bazal IOB her gece negatif (−0,5 / −1,1). Bunun sebebi döngünün bazalı kesip SMB ile vermesi; gece SMB'si toplam 3,6–5 Ü. Net insülin profil bazalına yakın, düşük yok, yani gece bazalı uygun görünüyor. 00–03 dilimi OKUL günlerinde zayıf (%66, ort. 148, <70 %6,7). Bu, akşam yemeği ve atıştırmaların gece yarısına taşmasından kaynaklanıyor, bazaldan değil. Sabahları 06:00–07:30 arasında yemek yokken 20–45 mg/dl yükselme 5 günde görüldü (14, 16, 17, 18, 20.12) ve SMB bunu karşıladı.",
+   "GÜNDÜZ BAZALI: Temiz pencere yalnız sabah 07–10 arasında oluştu (13, 14, 19, 20.12; COB 0, son bolustan ≥3 saat). Şeker bu pencerelerde düz ya da hafif yükselen seyretti (ör. 106 → 127, 145 → 132). Bazal IOB −0,6 / −1,0, SMB 3 saatte ~2 Ü; 06:00–11:00 bazalı (0,70) uygun görünüyor. 11–16 ve 16–22 dilimlerinde hiç temiz pencere olmadı, veri yetersiz. Bir hafta sonu öğle yemeği geç yenirse (11–14 arası öğünsüz) değerlendirilebilir.",
+   "IC: Kahvaltı (OKUL 7,5 · EV 7) için tablo karışık. Perşembe ve Cuma bolustan 35–40 dk sonra 66 ve 45 düşükleri oldu, ardından 217 ve 264 tepeleri geldi. İki günde de kahvaltı öncesi sabah yükselişi için SMB verilmişti (aktif insülin 0,9–1,7 Ü); aile de 18.12'de bunu fark etmişti. Öğle (IC 9) değerlendirmesi karıştırıcılar yüzünden net değil: Çarşamba az bolus, Perşembe beden dersi için azaltma ve yüksek hedef, Cuma ve Cumartesi 43 ve 41 düşüklerinden sonra 299 ve 254 tepeleri. Bolustan 4 saat sonra şeker 70–166 arasındaydı, IC 9 için 1 hafta daha veri gerekiyor. Akşam (IC 12): değerlendirilebilen 4 akşamın 3'ünde (14, 17, 18.12) bolustan 20–70 dk sonra 61–63 düşüğü, 2–3 saat sonra 206–236 tepesi oldu; 4 saat sonra şeker öğün öncesinden 0–100 mg/dl yüksekti. Bu, 'insülin erken, karbonhidrat geç' örüntüsü: büyük karışık akşam yemekleri (çorba, dolma, ekmek, sucuk vb.) yavaş emiliyor. IC 15 denenen akşamda (19.12) düşük olmadı ama tepe 287'ydi; yani sorun toplam doz değil, dozun dağılımı.",
+   "ISF ve HEDEFLER: Dinamik ISF (faktör %70) gece 40–56, gündüz yüksek şekerde 25–35 hesaplıyor (profil 60–75). Öğünsüz temiz düzeltme dönemi az olduğu için ISF için veri yetersiz. Ancak düşük sonrası yükselişlerde, karbonhidrat AAPS'te görünmeyince UAM SMB'nin 3–4 Ü verip ikinci bir düşüğe yol açtığı 2 olay var (20.12 15:01, 16.12 öğleden sonra). Faktörü değiştirmeden önce karbonhidrat girişinin tam olduğu dönemlere bakmak gerekiyor. OKUL 06–16 hedefi (135): okul saatlerinde 09–12 arası düşük %0, ortalama 154; 12–15 arası düşük %2,2, ortalama 185. Hedefi düşürmeden önce öğle sonrası seyrin düzelmesi bekleniyor. EV gündüz hedefi 105 ve gece hedefi 110: gece düşük yok, değişiklik gerekmiyor.",
+   "DÜŞÜKLER, POD VE SENSÖR: Haftanın 4 ciddi düşüğünün (<54: 18.12 07:46'da 45 ve 13:01'de 43; 19.12 10:26'da 55 ve 14:21'de 41) hepsi 16.12'de üst kola takılan pod döneminde, büyük öğün bolusundan 30–40 dk sonra geldi. Parmak ölçümleri sensörle örtüştüğü için bunlar gerçek düşükler. Bu podun ilk iki öğününde benzer hızlı düşüş görülmedi. Bu pod da 72 saati aşıp ~79 saatte değişti; set değişimi 13, 16 ve 20.12'de oldu. Sensör 15.12 akşamı arızalandı ve 20:49'da değişti. Parmak ile sensör arasındaki farklar (21, 41, 52) yalnız arıza ve ilk gün döneminde görüldü; 19.12'de parmak ve sensör örtüşüyordu (47/46, 83/82). Kalibrasyon gerekmiyor. 20.12 09:56'da kaynakta çift KŞ değeri nedeniyle 45 dk LGS modu oldu.",
+   "AKTİVİTE VE M-BOT KAYITLARI: Çarşamba seçmeli spora katılmadı. Perşembe beden dersi yoğundu (koşu, top oyunu); aile 140 aktivite hedefi girdi, sonraki gece düşüksüz geçti (en düşük 74). Cuma okul çıkışında yürüyüş vardı. Düşük tedavisinde miktar, büyük aktif insülinde AAPS önerisine yakındı (19.12: ~55–65 g, öneri ~65 g). Küçük düşüşlerde çoğunlukla önerinin altında kaldı (9 g / ~37 g, 4 g / ~18 g, 18 g / ~35 g). İki kez düşük için çikolata verildi (yağ emilimi yavaşlatır). Notlarda 'karb AAPS'e girilecek' yazan bazı tedaviler AAPS'te görünmüyor. Elle ek bolus belirgin azaldı: günde 1–5 kez, 0,5–7 Ü (geçen hafta ~46 kez, ~56 Ü); %130 profil geçişi yalnız Salı günü oldu. Ailenin cevapları: önceki pod üst koldaydı; öğle bolusundan 10–20 dk sonra yemeğe başlanıyor; sabah yükselişlerinden önce bir şey yenmemiş."
+  ],
+  "oneriler": [
+   "Akşam yemeği, iki profil (18:00–21:00, IC 12 değişmeden): ≥60 g büyük ve karışık akşam yemeklerinde AAPS bolus hesaplayıcısında öğün tipini 'Ekmek' (%100 hemen) yerine 'Pizza' (%80 hemen + 60 dk sonra 3 saate yayılan %35 yKarb) seçerek 3 akşam deneyin, bolusu yemeğe başlarken yapın. Gerekçe: 4 akşamın 3'ünde bolustan 20–70 dk sonra 61–63 düşüğü ve 2–3 saat sonra 206–236 tepesi oldu; IC'yi zayıflatmak (19.12, IC 15) düşüğü önledi ama tepe 287'ye çıktı. Dayanak: AAPS yağlı/proteinli öğün için bolus hesaplayıcı öğün tipleri ve yKarb (Pizza %80 + %35 yKarb); AAPS kuralı 'öğün sonrası yüksek tepe → önce bazal, sonra IC veya bolus zamanlaması'; ATTD 2022'ye göre yağlı/proteinli öğünde önceden bolus yapılmaz. İzleme: bolustan sonraki ilk 90 dk'nın en düşüğü (>80), 21:00–00:00 ortalaması, 00–03 arası düşükler (yKarb gece SMB'yi artırabilir). Ekibinizle değerlendirin.",
+   "Kahvaltı, OKUL profili (06:00–09:00, IC 7,5 ve bazal değişmeden): Sabah yükselişi için SMB verilmişse (aktif insülin ≥1 Ü) ya da şeker düşüyorsa, kahvaltı bolusunu önceden değil yemeğe başlarken yapın. 06:00 ve 05:00 bazalını artırmayı şimdilik önermiyorum; gece bazal IOB'si negatif ve sabah düşükleri bolus istifinden geliyor. Gerekçe: Perşembe ve Cuma kahvaltıdan 35–40 dk sonra 66 ve 45 düşükleri, ikisinde de bolus anında 0,9–1,7 Ü aktif insülin vardı. Dayanak: AAPS düşük nedenleri (istif, aşırı güçlü bolus); ATTD 2022 (erken düşükte önceden bolus yapılmaz). İzleme: okul sabahlarında 07:00–09:00 arası en düşük değer ve 10:00–11:30 tepesi. Ekibinizle değerlendirin.",
+   "Düşük tedavisi ve karbonhidrat girişi, tüm gün: Düşükte çikolata yerine meyve suyu ya da şeker kullanın; ilk 5–10 g'dan sonra 15 dk bekleyip ölçün. Verilen her karbonhidratı gramıyla, verildiği anda AAPS'e girin. Tedaviden sonraki 30–45 dk'da yükselişe elle bolus yapmayın. Gerekçe: bu hafta 3 düşükten sonra 254–299'a 'geri tepme' yükselişleri oldu, 20.12'de de girilmeyen karbonhidrat yüzünden UAM SMB ikinci bir düşüğe yol açtı. Bu düzelmeden Dinamik ISF faktörünü (%70) ya da IC'yi değerlendirmek yanıltıcı olur. Dayanak: ATTD 2022 AID önerileri, ISPAD düşük tedavisi (hızlı karbonhidrat), AAPS UAM/COB işleyişi. İzleme: düşükten sonraki 3 saatin en yüksek değeri ve ikinci düşük sayısı. Ekibinizle değerlendirin."
+  ]
+ },
+ "sorular": [
+  {
+   "id": "2026-12-20-kahvalti",
+   "soru": "Bu sabah 09:30'daki kahvaltıda (42 g) neler vardı?",
+   "aciklama": "10:06–10:36 arasında şeker 114'ten 275'e çıktı; 30 dk için çok hızlı bir yükseliş.",
+   "secenekler": [
+    "Tatlı/hızlı karbonhidrat (reçel, bal, meyve suyu, beyaz ekmek)",
+    "42 g'dan fazlası yendi",
+    "Yağlı/proteinli (tost, kaşar, sucuk, yumurta)",
+    "Bolus yemekten sonra yapıldı",
+    "Bildiğimiz bir sebep yok"
+   ]
+  },
+  {
+   "id": "2026-12-20-dusuk-kh",
+   "soru": "12:18'deki düşükte toplam ne verildi? AAPS'te 12:37'de 12 g görünüyor.",
+   "aciklama": "Düşükten sonra şeker 259'a çıktı, AAPS bunu öğün sanıp SMB verdi.",
+   "secenekler": [
+    "Yalnız 1 kutu meyve suyu (18 g), 12 g girildi",
+    "Meyve suyu girilmedi, 12 g başka bir şeydi",
+    "Meyve suyunun yanında öğle yemeğinden bir şey yedi",
+    "Bilmiyorum"
+   ]
+  },
+  {
+   "id": "2026-12-20-yeni-pod",
+   "soru": "Bu gece 00:12'de takılan yeni pod nereye takıldı?",
+   "aciklama": "Üst koldaki önceki podla görülen bolus sonrası hızlı düşüşler bugün olmadı; yerleri karşılaştırmak istiyoruz.",
+   "secenekler": [
+    "Karın",
+    "Üst kol",
+    "Bacak/uyluk",
+    "Bel/kalça üstü",
+    "Hatırlamıyorum"
+   ]
+  }
+ ]
 }
