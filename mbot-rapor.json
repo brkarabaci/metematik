@@ -1,18 +1,18 @@
 {
   "gunluk": {
-    "baslik": "Çarşamba 23.12.2026 · akşam raporu",
-    "olusturma": "23.12.2026 18:58",
-    "ozet": "Bugün (00:00–18:21) %70–180 %79,6 (aile hedefi %90'ın altında; dün %70,6), <70 %1,4, <54 %0, >180 %19, >250 %11,8, ortalama 155. OKUL profili. Gece 00–07 %100 hedefte, ortalama 140, en düşük 114; gece düşüğü yok. Tek düşük 17:36–17:46 (en düşük 61). Veri güncel (18:21).",
+    "baslik": "Perşembe 24.12.2026 · akşam raporu",
+    "olusturma": "24.12.2026 18:52",
+    "ozet": "Bugün (00:00–18:21) %70–180 %87,3 — son 8 günün en iyisi (dün %80,9), aile hedefi %90'a çok yakın. <70 %0 (en düşük 76), >180 %12,7, >250 %5,4, ortalama 143. Profil OKUL. Gece 00–07 %100 hedefte, ortalama 131, en düşük 93. Veri güncel (son değer 18:21). Profil verisinde 03:00 bazalı 0,60 ve OKUL 12:00 IC'si 9; değerlendirme bu değerlerle yapıldı.",
     "maddeler": [
-      "YÜKSEKLER: (1) 11:16–12:36, tepe 281 (11:51). Yükseliş 11:01'de başladı; 15 g ara öğün 11:21'de, şeker 205'e çıkmış ve hızla yükselirken girildi. Yani yiyecek girişten önce yenmiş ya da 15 g'dan fazla olabilir (soru aşağıda). (2) 13:16–14:51, tepe 307 (13:46). 12:22'deki 60 g öğle yemeğine hesaplayıcı yalnız 0,45 Ü verdi; 4,8 Ü aktif insülini düştü, düzeltmeyi de %50 aldı. Arada 12:31–12:51 arasında 20 dakikada 220 → 127 çok hızlı bir düşüş oldu (AAPS 26 g karbonhidrat istedi), sonra 45 dakikada +165 yükseldi. Dünkü cevabınıza göre (hızlı düşüşe meyve suyu verildi, girilmedi) en olası neden aynı: kayda geçmeyen meyve suyu + öğle yemeği. Alternatif: düşüşün hızı sensör sapmasına da uyuyor. (3) 15:11–15:31, tepe 215: seçmeli spor saatinde, 14:41–15:01 arası 234 → 152 düşüşün hemen ardından, kayıtsız bir yükseliş.",
-      "DÜŞÜK (17:41'de 61): Okul çıkışında şeker 16:01–16:16 arası 73–77'ye indi. 16:21'de 30 g girildi (AAPS önerisi ~19 g). 16:37'de şeker 155'ti ve hızla yükseliyordu; hesaplayıcıyla 30 g daha girildi ve 4,6 Ü verildi. Bunun 1,6 Ü'si trend, 1,1 Ü'si düzeltme içindi; hesaplayıcı 16:21'den kalan ~9,5 g COB'u da saydı. Aktif insülin 5,8 Ü oldu, AAPS 17:01'de 89 g karbonhidrat istedi. 17:38'de verilen 20 g ve Hipo hedefi (160) ile şeker 18:21'de 107'ye çıktı. Olası nedenler: aynı karbonhidratın iki kez girilmesi ya da düşük tedavisi sonrası yükselişe trend/düzeltme bolusu (istif), bunlara spor sonrası artan duyarlılık eklendi. 'Düşük tedavisi sonrası yükselişe bolus → ikinci düşük' örüntüsü 16.12 ve 20.12'de de görüldü. Dün akşam da yemek bolusundan 1,5 saat sonra, 21:06'da 66 oldu.",
-      "SPOR VE İNSÜLİN: 13:37'de hesaplayıcıyla 1,35 Ü ve 13:50'de elle 1 Ü verildi (şeker 282–307). SMB'lerle birlikte aktif insülin 14:01'de 6,3 Ü'ye çıktı. Seçmeli spor (14:45–15:25) bu insülinin en etkili olduğu döneme denk geldi ve aktivite hedefi girilmedi. Sonuç iki hızlı düşüş oldu: 14:41–15:01 arası 234 → 152 ve 15:31–16:11 arası 203 → 72 (okul çıkışı ve kısa yürüyüşle birlikte).",
-      "GECE, BAZAL, KAHVALTI: Gece 03–06 ortalaması 137 (son 7 gecede 106–132). Bazal IOB −0,2 / −0,9, gece SMB'si 3,25 Ü; şeker düz seyretti, düşük olmadı. Gece bazalı uygun görünüyor. Dün akşamki 88 g'lık yemeğin ikinci tepesi 23:21'de 194 oldu (bolustan ~4 saat sonra). Bu, son 6 akşamın 4'ünde görülen 'insülin erken, karbonhidrat geç' örüntüsü; 'Pizza' öğün tipi henüz denenmedi. Kahvaltı (07:06, 36 g, 4,35 Ü, OKUL IC 7,5): en düşük 109 (08:31), tepe 139, 09:46'ya kadar 109–137 arasında kaldı; kahvaltı IC'si bugün uygun. Pod 08:09'da değişti (~80. saatte). Hesaplarda güncel profil kullanıldı: OKUL 12:00 IC 9, 03:00 bazal 0,60.",
-      "BU AKŞAM/GECE DİKKAT: 18:21'de şeker 107 ve düz, aktif insülin 2,2 Ü, Hipo hedefi 18:38'de bitti. AAPS 45 dakika içinde ~16 g karbonhidrat istiyor. Akşam yemeğini geciktirmeyin ve bolusu yemeğe başlarken yapın. Büyük ve karışık bir yemekse 'Pizza' öğün tipini deneyebilirsiniz. Bugün spor ve öğleden sonra iki hızlı düşüş olduğu için bu gece 22:00–07:30 arası gecikmiş düşük riski artmış durumda. Yatarken şeker 120'nin altındaysa ve düşüyorsa, ekibinizle konuştuğunuz şekilde bolussuz proteinli küçük bir atıştırma ya da birkaç saatlik yüksek geçici hedef düşünülebilir. Yarın perşembe beden dersi var (13:50–15:25), aşağıdaki öneriye bakın."
+      "ÖĞLE VE BEDEN DERSİ SAATİ: 12:28'de 75 g girildi, şeker o sırada 82'ydi ve düşüyordu. Bolus 15 dakika sonra elle 4 Ü olarak verildi; IC 9'a göre tam doz ~8,3 Ü olurdu. Ardından şeker 13:46'da 294'e çıktı. 13:27'de hesaplayıcıyla 1,7 Ü verildi, 12:51–13:46 arasında da ~3,6 Ü SMB geldi. Böylece 12:00–15:00 arasında toplam 9 Ü verilmiş oldu; azaltılan bolus sonradan tamamlanmış oldu. Aktif insülin 14:01'de 6,5 Ü'ydü. Geçici hedef girilmedi.",
+      "HIZLI DÜŞÜŞ VE YÜKSELİŞ (14:31–15:31): Şeker 229'dan 15:01'de 76'ya indi. Bu düşüşün 14:41–14:51 arasındaki 10 dakikalık kısmı 69 mg/dl'ydi. AAPS 76–95 g karbonhidrat istedi. Sonra hiçbir şey girilmeden şeker 30 dakikada 182'ye çıktı. En olası açıklama: eski programa göre beden dersi saatinde, yüksek aktif insülinle egzersiz yapıldı ve düşüş meyve suyu/şekerle tedavi edildi ama AAPS'e girilmedi. Dün seçmeli sporda da aynısı oldu; cevabınız 'meyve suyu verildi, girilmedi' idi. Alternatif: düşüş hızı fizyolojik sınırda. Sensör 15.12 akşamından beri takılı (~9. gün) ve sensörün son günlerinde sapma olabilir. Bu kadar hızlı düşüşlerde tedaviden önce parmakla teyit etmek iyi olur (kalibrasyon için değil, trendi doğrulamak için).",
+      "KAHVALTI VE SABAH: 07:35'te 40 g ve 08:00'de 15 g yendi (6,35 Ü). 09:21'de şeker 167'ydi, 09:46'da 95'e hızla indi. 09:43'te 20 g verildi, düşük olmadı. Son okul günlerinde kahvaltıdan 4 saat sonraki şeker öğün öncesine yakın: 21.12'de 119 → 130, 22.12'de 105 → 118. OKUL kahvaltı IC'si (7,5) uygun görünüyor. Sabah 06:00–06:50 arasındaki 101 → 140 yükselişi büyük ölçüde OKUL hedefinin 06:00'da 110'dan 135'e çıkmasına bağlı. Döngü şekeri yeni hedefe taşıdı, bu bir bazal sorunu değil.",
+      "GECE VE BAZAL: 00–03 arasında şeker 160–177'de seyretti. Bunun nedeni dün akşamki yemek ve 22:18'deki 10 g; SMB ile indi. 03–06 arasında şeker 115–133 civarında düz gitti, ortalaması 115'ti. Bazal IOB −0,6 / −0,9 idi ve SMB çok azdı. 05:00–05:45 arasında 131'den 94'e hafif bir iniş oldu; döngü bazalı kesti, düşük olmadı. Son 8 gecenin hepsi %90'ın üstünde hedefte geçti, gece bazalı uygun görünüyor. Gündüz 16–18 arasında temiz pencere yine oluşmadı (15:00 ve 16:12'de karbonhidrat vardı). 17:00–17:50 arasında şeker 115–125'te düz seyretti, ama tek gün olduğu için değerlendirme yapılamaz.",
+      "BU AKŞAM/GECE DİKKAT: Bugün beden dersi saatinde hızlı bir düşüş oldu. Bu yüzden bu gece 22:00–07:00 arası gecikmiş düşük riski artmış durumda (egzersizden 7–16 saat sonra). 18:21'de şeker 146 ve yükseliyordu, aktif insülin ~1 Ü. Akşam yemeği büyük ve karışıksa 'Pizza' öğün tipini kullanabilirsiniz; bolusu yemeğe başlarken yapın. Yatarken şeker 120'nin altındaysa ve düşüyorsa, ekibinizle konuştuğunuz şekilde bolussuz küçük proteinli bir atıştırma ya da birkaç saatlik yüksek geçici hedef düşünülebilir. Dünkü cevaplarınız (arkadaşından yiyecek almış, sporda meyve suyu verilmiş, 16:21'de aslında 60 g yemiş) dünkü yükselişleri ve 61'lik düşüğü açıklıyor: kayıtsız karbonhidrat, ardından trend ve düzeltme bolusuyla istif."
     ],
     "oneriler": [
-      "Profil: değişiklik gerekmiyor (OKUL ve EV). Uygulama önerisi, tüm gün: (a) Okulda ya da evde verilen her meyve suyunu ve şekeri, verildiği anda ve yalnız bir kez AAPS'e girin (bolussuz karbonhidrat). Dünkü cevabınız ve bugünkü 3 kayıtsız yükseliş (13:00, 15:05 ve 21:10 sonrası), döngünün bu yükselişleri SMB ile kovaladığını gösteriyor. (b) Düşük tedavisinden sonraki 45–60 dakikada gelen yükselişe hesaplayıcıyla bolus yapılacaksa, yalnız yeni yenen yiyeceğin karbonhidratı için yapın: 'Trend' ve 'COB' kutularını işaretlemeyin, düzeltmeyi SMB'ye bırakın. Gerekçe: 16.12, 20.12 ve 23.12'de düşük tedavisi sonrası yapılan bolus ikinci bir düşüğe yol açtı (bugün 4,6 Ü sonrası 61). Dayanak: ATTD 2022 AID önerileri (düşükte önce 5–10 g ver, 15 dakika bekle; kayıtsız karbonhidrat ve yemek sonrası bolusla istif riski), AAPS kuralı (insülin istifi → düşük; UAM/COB işleyişi). İzleme: düşük tedavisinden sonraki 3 saatte ikinci düşük sayısı ve en yüksek değer. Ekibinizle değerlendirin.",
-      "Yarın perşembe beden dersi (13:50–15:25), OKUL profili: Aktivite geçici hedefini (140) bu kez dersten ~1 saat önce, 12:50 civarında girin (17.12'de 13:38'de girilmişti; o gece en düşük 74'tü). Öğle bolusu dersten önceki 3 saate denk geldiği için ekibinizle belirlediğiniz oranda azaltın (kılavuzdaki aralık %25–75). 12:55–13:50 arasında elle ek bolus ya da hesaplayıcıyla düzeltme yapmayın: bugün spordan 1 saat önce verilen 2,35 Ü'den sonra iki hızlı düşüş oldu. Dayanak: ATTD 2022 (aerobik egzersizden 1–2 saat önce yüksek geçici hedef; öğünden sonraki 3 saatte yapılan egzersizde öğün bolusu %25–75 azaltılır), Gallen (egzersiz sonrası gece hipoglisemi riski). İzleme: ders sırasındaki ve 15:30–17:00 arasındaki en düşük değer, ayrıca gecenin en düşük değeri. Ekibinizle değerlendirin."
+      "Profil: değişiklik gerekmiyor (OKUL ve EV). Bazal, kahvaltı IC'si ve gece hedefi uygun görünüyor. Öğle IC'sini (9) değerlendirmek için kayıtsız karbonhidratın olmadığı birkaç öğle daha gerekiyor.",
+      "Spor/beden dersi günleri, OKUL profili 12:00–15:30 (Çarşamba ve Perşembe; yeni programa göre saatleri uyarlayın): Öğle bolusu beden dersi için bilerek azaltılıyorsa, aradaki farkı sonradan hesaplayıcıyla ya da elle kapatmayın. Aktivite geçici hedefini (140) dersten ~1 saat önce girin. AAPS'te 'yüksek geçici hedefte SMB' ayarı kapalıysa (varsayılan) SMB de o süre durur ve azaltılan doz korunmuş olur. Dersteki her meyve suyunu ve şekeri verildiği anda AAPS'e girin. Gerekçe: 23.12'de (aktif insülin 6,3 Ü) ve bugün (6,5 Ü) geçici hedef yokken spor saatinde 20 dakikada 104–122 mg/dl düşüş oldu. 17.12'de hedef girildiğinde aktif insülin 3,9 Ü'ydü ve en büyük düşüş 53 mg/dl'de kaldı. Dayanak: ATTD 2022 AID önerileri (aerobik egzersizden 1–2 saat önce yüksek geçici hedef; öğünden sonraki 3 saatte yapılan egzersizde öğün bolusu %25–75 azaltılır), AAPS kuralı (insülin istifi → düşük). İzleme: dersin başındaki aktif insülin, ders sırasındaki ve sonrasındaki en düşük değer, düşük sonrası tepe ve o gecenin en düşük değeri. Ekibinizle değerlendirin."
     ]
   },
   "haftalik": {
@@ -35,36 +35,37 @@
   },
   "sorular": [
     {
-      "id": "2026-12-23-1637-karb",
-      "soru": "16:21'de 30 g girildi, 16:37'de hesaplayıcıyla 30 g daha (4,6 Ü). İkinci 30 g neydi?",
-      "aciklama": "Hesaplayıcı ikisini de saydı; ardından şeker 17:41'de 61'e indi.",
+      "id": "2026-12-24-1430-dusus",
+      "soru": "14:31–15:01 arası şeker 229 → 76 indi, 15:31'de girilmiş bir şey olmadan 182'ye çıktı. O sırada ne oldu?",
+      "aciklama": "10 dakikada 69 mg/dl'lik düşüş çok hızlı; gerçek mi, sensör mü ayırmak istiyoruz.",
       "secenekler": [
-        "Aynı karbonhidrat ikinci kez girildi",
-        "16:21 düşük için meyve suyu, 16:37 ayrı bir ara öğün",
-        "16:21 girişi tahminiydi, daha az verildi",
-        "Yükseldiği için bolus yapmak amacıyla girildi",
+        "Beden dersi vardı, meyve suyu/şeker verildi (girilmedi)",
+        "Beden dersi vardı, bir şey verilmedi",
+        "Ders yoktu, meyve suyu/şeker verildi",
+        "Parmakla ölçüldü, sensörden farklıydı",
         "Bilmiyoruz"
       ]
     },
     {
-      "id": "2026-12-23-secmeli-spor",
-      "soru": "Bugün seçmeli spora (14:45–15:25) katıldı mı? 14:41–15:01 arası şeker 234 → 152 indi, 15:21'de 215'e çıktı.",
+      "id": "2026-12-24-ogle-bolus",
+      "soru": "12:28'de 75 g girildi, 12:43'te elle 4 Ü verildi (tam doz ~8,3 Ü). Bolus neden azaltıldı/geç verildi?",
       "secenekler": [
-        "Katıldı, meyve suyu/şeker verildi (girilmedi)",
-        "Katıldı, bir şey verilmedi",
-        "Katılmadı ama başka hareket oldu",
-        "Katılmadı",
+        "Beden dersi için bilerek azaltıldı",
+        "Şeker düşüktü, yemekten sonra verildi",
+        "75 g'ın hepsi yenmedi",
+        "İkisi de (ders + düşük şeker)",
         "Bilmiyoruz"
       ]
     },
     {
-      "id": "2026-12-23-ara-ogun",
-      "soru": "11:01–11:51 arasında şeker 155'ten 281'e çıktı; 15 g 11:21'de girildi. Ara öğün ne zaman yendi?",
+      "id": "2026-12-24-ders-programi",
+      "soru": "Yeni ders programında beden dersi ve seçmeli spor hangi gün ve saatte?",
+      "aciklama": "Program resmini M-Bot okuyamıyor; gece düşük riskini doğru günlere bağlamak için.",
       "secenekler": [
-        "10:25 teneffüsünde yendi, sonra girildi",
-        "11:20 teneffüsünde, 15 g doğru",
-        "15 g'dan fazlaydı",
-        "Bir şey yemedi (sensör olabilir)",
+        "Değişmedi (Çarşamba 14:45, Perşembe 13:50–15:25)",
+        "Beden dersi başka gün/saate geçti",
+        "Seçmeli spor değişti",
+        "İkisi de değişti",
         "Bilmiyoruz"
       ]
     }
