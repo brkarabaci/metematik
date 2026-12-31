@@ -1,18 +1,18 @@
 {
   "gunluk": {
-    "baslik": "Çarşamba 30.12.2026 · akşam raporu",
-    "olusturma": "30.12.2026 18:53",
-    "ozet": "Bugün (00:00–18:22) %70–180 %66,5; aile hedefi %90'ın ve ISPAD hedefi %70'in altında. 70 altı %2,3 (yaklaşık 25 dk), 54 altı %1,8 (yaklaşık 20 dk, en düşük 33), 180 üstü %31,2, 250 üstü %5,9, ortalama 155. Profil OKUL; 12:55–13:35 arası beden dersi vardı. Gece 00–07 %68 hedefteydi (118–214, ort. 158): ilk yarısı yüksek, 04:00'ten sonra düz geçti. Veri güncel (18:23).",
+    "baslik": "Perşembe 31.12.2026 · akşam raporu",
+    "olusturma": "31.12.2026 18:59",
+    "ozet": "Bugün (00:00–18:17) %70–180 %80,5: ISPAD hedefi %70'in üstünde, aile hedefi %90'ın altında. 70 altı %4,1 (yaklaşık 45 dk, 2 kez, en düşük 55); bu oran %4 sınırının biraz üstünde. 54 altı ve 250 üstü yok, 180 üstü %15,5, ortalama 127. Profil OKUL. Gece 00–07 tamamen hedefteydi (94–134, ortalama 112) 👍. Veri güncel (18:22).",
     "maddeler": [
-      "DÜN AKŞAM VE GECE: Dün 18:00 akşam yemeği bolusundan (70 g, 5,1 Ü) sonra 18:32–18:47 arasında şeker 44'e indi. Cevabınız 'meyve suyu verildi, bolus fazla gelmiş olabilir' idi; 15 g ve geçici hedef 160 AAPS'e girilmiş 👍. 19:23'teki 80 g makarnadan sonra tepe 22:12'de 303 oldu (cevabınız: 'pasta sonradan yükseltiyor'). 22:02 parmak ölçümü 255, sensör 282'ydi. Sensör 30–50 dk sonra 250'ye indi; yani sensör ~%10 yüksek okuyordu, önemli bir sapma değil. Pod 23:34'te değişti. 00:00–02:00 arasında, SMB'lerle IOB 3–3,6 Ü olmasına rağmen şeker 205–214'te düz kaldı. Bunun nedeni büyük olasılıkla makarnanın geç etkisi ve yeni podun ilk saatleri. 04:00–07:00 arasında şeker 119–133'te düz seyretti, bazal IOB −0,4 / −0,6 idi. Gece bazalı (00:00 0,65 · 03:00 0,60) uygun görünüyor.",
-      "KAHVALTI VE 10:50 YÜKSELİŞİ (OKUL, IC 7,5): Kahvaltı bolusu 07:08'de yapıldı; şeker 132'ydi, 34 g'a 4,45 Ü. Tepe 08:32'de 202 oldu, 10:40'ta 98'e indi ve düşük olmadı. Kahvaltı IC'si uygun; bu tablo geçen haftaki okul sabahlarıyla aynı. 10:50'den sonra, karbonhidrat kaydı yokken şeker bir saatte 98'den 277'ye çıktı. AAPS sapmayı +100–116 olarak gördü ve SMB'lerle 2,7 Ü verdi. 15 g, yükseliş başladıktan 40 dk sonra 11:30'da girildi, 1,55 Ü ile. 179 mg/dl'lik yükseliş 15 g'dan fazlasına uyuyor. Olası nedenler: 10:25–10:40 teneffüsünde yenen ara öğün (15 g'dan fazla ya da geç girilmiş), kayıt dışı bir yiyecek, daha az olasılıkla stres.",
-      "ÖĞLE, BEDEN DERSİ VE 15:47 DÜŞÜĞÜ: 12:20'de şeker 237'ydi ve düşüyordu; IOB 4,3 Ü. 56 g girildi, hesaplayıcı %30 ile 0 Ü önerdi. 12:30'da 15 g ve 24 g daha girildi; toplam 95 g'a öğle bolusu yapılmadı. 12:35'te 99 dk'lık aktivite hedefi 140 girildi. Şeker 12:52'de 89'a indi, düşük olmadı. Ardından yükseldi ve 14:32'de 308 oldu. Aktivite hedefi açıkken (12:35–14:14) AAPS hiç SMB vermedi, yalnız en fazla 1,5 Ü/sa geçici bazal verebildi. Bunun nedeni: AAPS'te 'yüksek geçici hedefte SMB' ayarı kapalıysa yüksek geçici hedef SMB'yi kapatır. Hedef bitince 14:14–14:43 arasında hesaplayıcıyla 3 elle bolus yapıldı: 2,5 + 3,05 + 1 Ü (sonuncusunda hesaplayıcı 0 öneriyordu). SMB'lerle birlikte IOB 14:52'de 8,2 Ü'ye çıktı. Şeker 14:32'deki 308'den 15:52'de 33'e indi; 15:47–16:07 arasında 70 altındaydı. 15:43 ve 16:01'de 15'er g, 16:48 ve 17:46'da 10'ar g verildi ve hepsi AAPS'e girildi 👍. Şeker 16:12'de 76'ya, 17:30'da 110'a çıktı. Olası nedenler: (1) istif: geç yapılan telafi bolusları; (2) beden dersinden sonra artan duyarlılık; (3) girilen 95 g'ın bir kısmı yenmemiş olabilir; (4) sensör 15:32–15:52 arasında 20 dk'da 102 mg/dl düştü ve bu hız fizyolojik sınırın üstünde, yani düşüş sensörde abartılmış olabilir. Parmak ölçümü kaydı yok.",
-      "ÖRÜNTÜ: SON 6 OKUL GÜNÜNÜN 5'İNDE 15:00–19:00 ARASI DÜŞÜK: 23.12 17:36 (61), 25.12 18:06 (50), 28.12 18:02 (65), 29.12 18:32 (44), 30.12 15:47 (33). Son üç günün ortak noktası şu: o saatlerde IOB'un zaten yüksek olduğu bir sırada ek insülin verilmiş. 28.12'de geç yapılan 1,15 Ü bolus, 29.12'de aktif insülin varken verilen akşam yemeği bolusu, bugün de telafi bolusları. Buna okul sonrası eve yürüme ve beden dersi etkisi ekleniyor. Bu yüzden düşükler şimdilik ayardan çok bolus zamanlamasına bağlı görünüyor. OKUL 16:00–18:00 bazal değişikliği (0,70) bugün ilk kez uygulandı. Bu dilimde 15:00–17:30 arası bazal IOB −0,5 / −1,2 idi; döngü bazalı tamamen kesmişti. Öğün etkisi olduğu için bu temiz bir bazal penceresi değil.",
-      "BU AKŞAM VE GECE DİKKAT: Bugün hem beden dersi hem de 33'e kadar inen bir düşük oldu. Bu nedenle bu gece duyarlılık artmış olabilir: egzersizden 7–11 saat sonra (yaklaşık 20:30–01:00) ve 12–16 saat sonra (yaklaşık 01:00–05:30) gecikmiş düşük riski yüksek. Ağır bir düşükten sonra vücudun bir sonraki düşüğe tepkisi de zayıflayabilir. 18:22'de şeker 153'tü ve yükseliyordu, IOB 1,3 Ü'ydü. Akşam yemeği bolusunu hesaplayıcıyla, aktif insülin hesaba katılarak yapın; sonraki 3 saatte elle ek bolus yapmayın. Yatmadan önce şekere ve eğilime bakın. Ekibinizin önerisine göre yatıştan sonraki birkaç saat için yüksek geçici hedef ya da proteinli kompleks karbonhidrat atıştırması düşünülebilir. Meyve suyunu başucunda tutun. Alarm gelirse önce parmakla teyit edin; <70 ise ~15 g verin (1 kutu meyve suyu) ve AAPS'e girin."
+      "GECE VE DÜNKÜ CEVAPLAR: Dün beden dersi ve 33'e inen düşük olmasına rağmen gece düşük olmadı. Dün akşam 18–24 arası en düşük 91, en yüksek 224'tü; 00–07 arası şeker 94–134 arasında düz seyretti. Gece bazalı: profile göre 4,45 Ü bazal planlıydı. Döngü bazalı kısıp 2,9 Ü bazal ve 2,3 Ü SMB verdi, toplam 5,2 Ü. Şeker düz kaldığı için gece bazalı (00:00 0,65 · 03:00 0,60) uygun görünüyor. Dünkü cevaplarınız için teşekkürler: 10:50 yükselişi kantinden alınan bir yiyecekten olmuş; öğle bolusu beden dersi için bilerek yapılmamış. Düşükte parmak 54–70 arasında çıkmış: düşük gerçekti, ama sensör derinliğini abartmıştı (33 değil).",
+      "KAHVALTI VE 09:42–09:57 DÜŞÜĞÜ (OKUL, IC 7,5): 07:18'de şeker 135'ti; 39 g'a 5,2 Ü yapıldı. Tepe 08:02'de 173 oldu, 09:00'dan sonra iniş hızlandı. Şeker 09:42–09:57 arasında 70'in altındaydı, en düşük 55 (09:47). AAPS 08:57'den itibaren 21–24 g gerekli karbonhidrat hesaplıyordu. 15 g 09:31'de, şeker 81'deyken girildi; düşüş sürerken verilmesi yerinde oldu ve AAPS'in o andaki önerisine (16 g) uydu 👍. Şeker 10:17'de 144'e çıktı, 11:00'den sonra 90'larda düzleşti. Bu haftaki diğer 4 OKUL kahvaltısında bolustan sonraki 3 saatin en düşüğü 94–127'ydi; bugünkü düşük tek seferlik. Olası nedenler: okula yürüme ya da teneffüste hareket, kahvaltının hepsinin yenmemesi, 39 g'ın fazla sayılması (son günlerin en büyük kahvaltısı). Tek gün olduğu için IC değişikliği gerekmiyor.",
+      "ÖĞLE VE 15:52–16:12 DÜŞÜĞÜ (OKUL, IC 9): 12:25'te şeker 97'ydi; 40 g'a 4,2 Ü yapıldı (hesaplayıcı düşük şeker için 0,7 Ü kesti). Şeker 13:47'de 241'e çıktı. AAPS 12:45–13:50 arasında 2,3 Ü SMB verdi ve 13:00'ten 16:30'a kadar bazalı tamamen durdurdu (bazal IOB −1,1 / −1,4). 14:40'tan sonra şeker çok hızlı indi: 14:42'de 189 iken 15:02'de 105 oldu, yani 20 dk'da 84 mg/dl. Bu hız yalnız insülinle zor açıklanır; okul çıkışı yürüme, son derste hareket ya da öğle yemeğinin bir kısmının yenmemesi olası. Perşembe beden dersi kaydı yok; programın değiştiğini bildirmiştiniz. AAPS 14:57'de ~44–48 g gerekli karbonhidrat hesapladı, ama 16:10'a kadar karbonhidrat kaydı yok. Şeker 15:52–16:12 arasında 67–69'da düz kaldı, yani hafif bir düşük. Öğlen 40 g için toplam 6,5 Ü insülin gitti. Önce yüksek tepe, ardından düşük gelmesi öğle IC'sinden çok yükselişin hızına (bolus zamanlaması), SMB'lerin birikmesine ve okul çıkışı harekete uyuyor.",
+      "ÖRÜNTÜ: OKUL GÜNLERİNDE 15:00–19:00 ARASI DÜŞÜK. Son 6 okul gününün 5'inde bu saatlerde düşük oldu: 25, 28, 29, 30 ve 31.12. Bugün ilk kez öğleden sonra elle ek bolus yapılmamıştı, düşük yine de geldi. Ancak bugünkü düşük 16:00'dan önce, hedefin 135 olduğu dilimde başladı ve AAPS bazalı zaten 3,5 saattir vermiyordu. Yani neden bazal değil; öğle insülini (bolus + SMB) ile okul çıkışı hareketinin birleşimi. 16:10'da 50 g, 16:14'te 15 g girildi. 16:19'da şeker 72'yken hesaplayıcı COB'deki 65 g için 4,95 Ü önerdi ve bolus yapıldı. 15 g düşük tedavisiyse, yaklaşık 1,25 Ü'si de bolusa girmiş oldu. Buna rağmen şeker 17:07'den beri 180'in üstünde; 18:17'de 212 (IOB 3,0 Ü, COB ~1 g, AAPS tahmini 123). Bu da yemeğin 65 g'dan büyük ya da hızlı emilen bir yemek olduğunu, veya düşük sonrası geri tepmeyi düşündürüyor.",
+      "BU AKŞAM VE GECE (YILBAŞI) DİKKAT: Geç saate kadar yemek ve atıştırma olabilir: yağlı-proteinli yemekler (et, börek, kuruyemiş), tatlılar ve içecekler. Her yiyeceği yendiği anda AAPS'e girin. Ağır ve yağlı yemekte hesaplayıcıda 'Pizza' öğün tipini kullanın. Sonradan gelen yükselişe elle ek bolus yerine hesaplayıcıyla (IOB dahil) tek düzeltme yapın, çünkü gece geç tepe ve SMB kovalamasının ardından sabaha karşı düşük riski var. Bugün iki düşük olduğu için meyve suyunu başucunda tutun. Alarm gelirse önce parmakla teyit edin; <70 ise ~15 g verin ve AAPS'e girin. Yarın 1 Ocak tatil: okul yoksa EV profiline geçmeyi unutmayın (sabah hedefi 105, kahvaltı IC 7,5)."
     ],
     "oneriler": [
-      "Beden dersi olan günlerde öğle bolusu (OKUL profili 12:00–15:00, IC 9 değişmez), beslenme ve zamanlama önerisi: Beden dersinden hemen önceki öğle yemeğinde bolusu tamamen atlamak yerine azaltılmış bolus yapın. Önerilen azaltma %25–75; oranı ekibinizle belirleyin. Bolusu yemeğe oturunca yapın. Aktivite geçici hedefini dersin bitişine (13:35) göre ayarlayın ve dersten sonra uzun süre açık bırakmayın, çünkü hedef açıkken SMB çalışmıyor. Dersten sonra yükselme olursa önce döngünün SMB ile toparlamasına 30–60 dk izin verin. Düzeltme gerekiyorsa tek seferde, hesaplayıcıyla yapın ve hesaplayıcının önerisinin üstüne çıkmayın. Bugünkü 30 dk içinde 3 bolus (6,55 Ü) ve 8 Ü'nün üzerindeki IOB, 80 dk sonra 33'e inen düşüğün en olası nedeni. Dayanak: ATTD 2022 AID önerileri (öğünden sonraki 3 saatte yapılan egzersizde öğün bolusu %25–75 azaltılır, yemekten sonra bolus istif/düşük riskini artırır), ISPAD/aile kitabı (pompada yemekten sonra yapılan egzersizde öğün bolusu azaltılır), AAPS geçici hedef/SMB işleyişi, BİLGİ TABANI ayırıcı tanı (h) insülin istifi. Ekibinizle değerlendirin.",
-      "Bugün ayar değişikliği yok, izlemeye devam: Dünkü OKUL 16:00–18:00 bazal değişikliği (0,75 → 0,70, 18:00'den itibaren 0,75) bugün ilk kez uygulandı. Her seferde tek ayar kuralı gereği en az 3 okul günü başka bir değişiklik yapmayın. Son 6 okul gününün 5'inde 15:00–19:00 arasında düşük oldu. Elle ek bolus yapılmayan 3 okul gününde de bu dilimde düşük tekrarlarsa pazar raporunda iki seçenek değerlendirilecek: OKUL 16:00–18:00 hedefini 115 → 125 yapmak ya da 15:00 IC'sini 12 → 13 yapmak. İzlenecekler: 15:00–19:00 arası en düşük değer (>80 olmalı) ve düşükten önceki 3 saatte verilen elle bolus. 'SMB'yi yüksek geçici hedefle etkinleştir' ayarını açmayı önermiyoruz: beden dersi sırasında düşük riskini artırır. Ekibinizle değerlendirin."
+      "Bugün ayar değişikliği yok, izlemeye devam (OKUL 12:00–19:00): OKUL 16:00–18:00 bazal değişikliği (0,70) ikinci günündeydi; her seferde tek ayar kuralı gereği bekliyoruz. Bugün, elle ek bolus yapılmayan ilk okul günüydü ve yine düşük oldu. Ama düşük 16:00'dan önce başladığı için dün konuşulan 'OKUL 16–18 hedefi 115 → 125' seçeneği bugünkü düşüğü önlemezdi. Yarın ve hafta sonu EV günleri; okul günleri pazartesi sürecek. Pazar haftalık raporunda şunlar birlikte değerlendirilecek: OKUL öğle (12:00) IC'si 9 → 10, OKUL 15:00 IC'si 12 → 13 ve 16–18 hedefi. İzlenecekler: 15:00–19:00 arası en düşük değer (>80 olmalı), öğle bolusunun yemeğe göre zamanı, öğle tepesi, okul çıkışı yürüme/hareket. Ekibinizle değerlendirin.",
+      "Kullanım ve beslenme önerisi (ayar değil): Düşükten hemen sonra yemek yenecekse, düşük tedavisinin karbonhidratı bolusa katılmasın. Öğün karbonhidratını doğrudan hesaplayıcıya yazın; düşük tedavisini ayrı karbonhidrat olarak girin ve hesaplayıcıda 'COB' kutusunu kaldırın. Böylece AAPS düşük tedavisini bilir ama ona insülin vermez. Öğle yemeğinde şeker hedefin üstündeyse (ör. ≥120), bolusu yemeğe başlamadan 10–20 dk önce yapın. Bu, hızlı tepeyi ve ardından SMB birikmesiyle gelen öğleden sonra düşüğünü azaltabilir. Şeker düşük ya da düşmekteyse bolusu yemekle birlikte yapın. Dayanak: ATTD 2022 AID önerileri (öğün bolusu 10–20 dk önce, erken düşük riski varsa hariç; düşükte önce 5–10/15 g), BİLGİ TABANI ayırıcı tanı (h) insülin istifi. Ekibinizle değerlendirin."
     ]
   },
   "haftalik": {
@@ -36,42 +36,40 @@
   },
   "sorular": [
     {
-      "id": "2026-12-30-1050-yukselis",
-      "soru": "10:50–11:50 arasında şeker 98'den 277'ye çıktı; 15 g ancak 11:30'da girildi. Teneffüste ne yendi?",
-      "aciklama": "Yükselişin büyüklüğü 15 g'dan fazlasına uyuyor.",
+      "id": "2026-12-31-1610-karb",
+      "soru": "16:10'da 50 g, 16:14'te 15 g girildi; 16:19'da 65 g için bolus yapıldı. Bunlar neydi?",
+      "aciklama": "Bolustan sonra şeker 72'den 212'ye çıktı; yemeğin büyüklüğünü ve düşük tedavisini ayırmak istiyoruz.",
       "secenekler": [
-        "Ara öğün yedi, 15 g'dan fazlaydı",
-        "Ara öğün 10:30 civarı yendi, sonra girildi",
-        "Arkadaştan/kantinden bir şey aldı",
-        "Meyve suyu içti",
-        "Stres/sınav vardı",
+        "50 g yemek, 15 g düşük tedavisi",
+        "İkisi de yemekti (toplam 65 g)",
+        "Yemek 65 g'dan fazlaydı / yağlıydı",
+        "Düşükte ayrıca girilmeyen meyve suyu/şeker verildi",
         "Bilmiyoruz"
       ]
     },
     {
-      "id": "2026-12-30-ogle-bolus",
-      "soru": "Öğlen 56 + 15 + 24 g girildi ama öğle bolusu yapılmadı. Ne oldu, yemek ne zaman yendi?",
-      "aciklama": "Aktivite hedefi açıkken (12:35–14:14) SMB çalışmadı; şeker 14:32'de 308'e çıktı.",
+      "id": "2026-12-31-1440-dusus",
+      "soru": "14:40–15:00 arasında şeker 20 dakikada 189'dan 105'e indi. O sırada ne vardı?",
+      "aciklama": "AAPS 14:57'de ~45 g gerekli karbonhidrat hesapladı; 16:10'a kadar kayıt yok.",
       "secenekler": [
-        "Beden dersi için bilerek bolus yapılmadı",
-        "Bolus unutuldu",
-        "Yemeğin çoğu dersten sonra yendi",
-        "15 ve 24 g ders öncesi meyve suyu/atıştırmaydı",
-        "Yemeğin hepsi yenmedi",
-        "Pod/bolus hatası"
+        "Beden dersi/oyun vardı",
+        "Okuldan eve yürüdü",
+        "Teneffüste koştu/oynadı",
+        "Öğle yemeğinin hepsini yemedi",
+        "Meyve suyu verildi, girilmedi",
+        "Özel bir şey yoktu"
       ]
     },
     {
-      "id": "2026-12-30-1547-dusuk",
-      "soru": "15:47–16:07 arasında sensör 33'e kadar indi. Parmakla ölçüldü mü, Mete nasıldı?",
-      "aciklama": "Sensör 20 dakikada 102 mg/dl düştü; parmak ölçümü bunun gerçek olup olmadığını ayırmaya yarar.",
+      "id": "2026-12-31-kahvalti-dusuk",
+      "soru": "Kahvaltıdan 2,5 saat sonra (09:47) şeker 55'e indi. Sabah farklı bir şey oldu mu?",
       "secenekler": [
-        "Parmak da çok düşüktü (<54)",
-        "Parmak 54–70 arasıydı",
+        "Kahvaltının hepsi yenmedi",
+        "39 g fazla sayılmış olabilir",
+        "Okula yürüdü / teneffüste koştu",
+        "Parmakla ölçüldü, o da düşüktü",
         "Parmak sensörden belirgin yüksekti",
-        "Ölçülmedi",
-        "Belirtileri vardı (titreme, terleme)",
-        "Belirtisi yoktu"
+        "Özel bir şey yoktu"
       ]
     }
   ]
